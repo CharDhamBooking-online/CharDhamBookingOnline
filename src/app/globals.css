@@ -40,6 +40,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .nav-wrap { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 34px; }
 .site-header { position: relative; z-index: 20; background: var(--paper); }
 .brand { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; color: var(--navy); }
+.brand-logo { display: block; width: 185px; height: auto; }
+.footer-logo { display: block; width: 235px; height: auto; }
 .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid #d5b786; border-radius: 50%; color: var(--saffron); }
 .brand-mark span { font-size: 23px; line-height: 1; }
 .brand-copy { display: grid; gap: 3px; letter-spacing: .16em; }
@@ -377,6 +379,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .topline-inner a { gap: 5px; }
   .brand-mark { width: 36px; height: 36px; }
   .brand-copy strong { font-size: 13px; }
+  .brand-logo { width: 174px; }
   .home-hero { min-height: 600px; }
   .hero-image { background-position: 58% center; }
   .hero-shade { background: linear-gradient(90deg, rgba(7,25,40,.79), rgba(12,35,51,.34)), linear-gradient(0deg, rgba(7,25,40,.44), transparent 55%); }
