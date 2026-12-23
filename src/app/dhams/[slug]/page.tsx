@@ -29,6 +29,7 @@ export default async function DhamDetailPage({ params }: Props) {
       title={dham.name}
       description={`${dham.location}. ${dham.description}`}
       image={dham.image}
+      photoCredit={dham.photoCredit}
       notice="Travel access, opening information, registration rules and local conditions can change. Confirm current details with official sources before your journey."
       sections={[
         { heading: "About this destination", paragraphs: [`${dham.name} is one of the destinations commonly included in Chardham Yatra planning. Religious and historical content for this guide is intentionally kept brief until reviewed and approved for publication.`] },

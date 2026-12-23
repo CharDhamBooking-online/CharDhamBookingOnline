@@ -28,8 +28,13 @@ export const dhams = [
     location: "Uttarkashi district, Uttarakhand",
     description:
       "A Himalayan pilgrimage destination associated with the source region of the Yamuna. Check current access and route guidance before travel.",
-    image:
-      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=85",
+    image: "/images/dhams/yamunotri.jpg",
+    photoCredit: {
+      author: "Mayank.choudha",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Yamunotri_Temple.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
   },
   {
     slug: "gangotri",
@@ -37,8 +42,13 @@ export const dhams = [
     location: "Uttarkashi district, Uttarakhand",
     description:
       "A revered pilgrimage town in the Garhwal Himalaya. Local conditions and seasonal access can change.",
-    image:
-      "https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1200&q=85",
+    image: "/images/dhams/gangotri.jpg",
+    photoCredit: {
+      author: "Sanjeev travelgrapher",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Gangotri_Ganga_Temple.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
   },
   {
     slug: "kedarnath",
@@ -46,8 +56,13 @@ export const dhams = [
     location: "Rudraprayag district, Uttarakhand",
     description:
       "A high-altitude Himalayan pilgrimage destination. Plan for changing weather, altitude and official travel advisories.",
-    image:
-      "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=85",
+    image: "/images/dhams/kedarnath.jpg",
+    photoCredit: {
+      author: "Shivam Kumar 766",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Kedarnath_Temple_in_Rainy_season.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
   },
   {
     slug: "badrinath",
@@ -55,8 +70,13 @@ export const dhams = [
     location: "Chamoli district, Uttarakhand",
     description:
       "A Himalayan pilgrimage town in Uttarakhand. Verify current opening information and road conditions before departure.",
-    image:
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=85",
+    image: "/images/dhams/badrinath.jpg",
+    photoCredit: {
+      author: "Shikharsaxena1618",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Sri_Badrinath_at_night.jpg",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    },
   },
 ] as const;
 
@@ -66,7 +86,8 @@ export const packages = [
     description:
       "Plan a road journey covering the four dhams with a travel coordinator. Dates, itinerary and inclusions are confirmed only after enquiry.",
     href: "/chardham-by-road",
-    image: dhams[1].image,
+    image:
+      "https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1200&q=85",
     tag: "Road journey",
   },
   {
@@ -74,7 +95,8 @@ export const packages = [
     description:
       "Ask about helicopter-based travel planning. Services, provider details, dates and availability must be verified before booking.",
     href: "/chardham-by-air",
-    image: dhams[2].image,
+    image:
+      "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=85",
     tag: "Helicopter enquiries",
   },
 ] as const;

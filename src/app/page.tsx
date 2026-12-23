@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowDown,
   ArrowRight,
@@ -98,16 +99,29 @@ export default function Home() {
             </div>
             <div className="dham-grid">
               {dhams.map((dham, index) => (
-                <Link className="dham-card" href={`/dhams/${dham.slug}`} key={dham.slug}>
-                  <div className="dham-image" style={{ backgroundImage: `url("${dham.image}")` }}>
+                <article className="dham-card" key={dham.slug}>
+                  <Link className="dham-image" href={`/dhams/${dham.slug}`} aria-label={`Explore ${dham.name}`}>
+                    <Image
+                      src={dham.image}
+                      alt={`${dham.name} temple and its Himalayan setting`}
+                      fill
+                      sizes="(max-width: 560px) 50vw, (max-width: 820px) 45vw, 25vw"
+                    />
                     <span>0{index + 1}</span>
-                  </div>
+                  </Link>
                   <div className="dham-card-copy">
                     <span>{dham.location}</span>
-                    <h3>{dham.name}</h3>
-                    <ArrowUpRight size={18} aria-hidden="true" />
+                    <h3><Link href={`/dhams/${dham.slug}`}>{dham.name}</Link></h3>
+                    <Link className="dham-card-open" href={`/dhams/${dham.slug}`} aria-label={`Explore ${dham.name}`}>
+                      <ArrowUpRight size={18} aria-hidden="true" />
+                    </Link>
+                    <p className="photo-credit">
+                      Photo: <a href={dham.photoCredit.sourceUrl} target="_blank" rel="noreferrer">{dham.photoCredit.author}</a>
+                      {" · "}<a href={dham.photoCredit.licenseUrl} target="_blank" rel="noreferrer">{dham.photoCredit.license}</a>
+                      {" · cropped for display"}
+                    </p>
                   </div>
-                </Link>
+                </article>
               ))}
             </div>
             <Link className="text-link mobile-link" href="/dhams">View all dhams <ArrowUpRight size={16} /></Link>

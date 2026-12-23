@@ -15,6 +15,7 @@ export function ContentPage({
   title,
   description,
   image,
+  photoCredit,
   sections,
   notice,
   cta = true,
@@ -23,6 +24,12 @@ export function ContentPage({
   title: string;
   description: string;
   image?: string;
+  photoCredit?: {
+    author: string;
+    sourceUrl: string;
+    license: string;
+    licenseUrl: string;
+  };
   sections: ContentSection[];
   notice?: string;
   cta?: boolean;
@@ -31,7 +38,7 @@ export function ContentPage({
     <>
       <SiteHeader />
       <main>
-        <PageHero eyebrow={eyebrow} title={title} description={description} image={image} />
+        <PageHero eyebrow={eyebrow} title={title} description={description} image={image} photoCredit={photoCredit} />
         <section className="content-section">
           <div className="shell content-grid">
             <div className="content-main">

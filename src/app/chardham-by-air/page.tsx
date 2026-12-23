@@ -14,6 +14,7 @@ export default function ChardhamByAirPage() {
       title="Chardham Yatra by Air"
       description="Ask about helicopter-based travel planning for the Chardham Yatra. This is distinct from ordinary scheduled flight travel."
       image={dhams[2].image}
+      photoCredit={dhams[2].photoCredit}
       notice="No live helicopter inventory or confirmed provider service is connected to this website. Dates, routes, fares, baggage limits and availability must be confirmed by the service provider."
       sections={[
         { heading: "Understanding helicopter travel", paragraphs: ["Helicopter services, when offered by an operator, follow provider-specific schedules and operating conditions. They are not the same as ordinary airline flights. Ask for the operator's current written service details before making plans."] },
