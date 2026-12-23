@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Menu, Mountain, Phone, X } from "lucide-react";
+import Image from "next/image";
+import { Menu, Phone, X } from "lucide-react";
 import { business, navigation } from "@/lib/site";
 
 export function SiteHeader() {
@@ -26,11 +27,14 @@ export function SiteHeader() {
           aria-label="Chardham Booking Online home"
           onClick={() => setMenuOpen(false)}
         >
-          <span className="brand-mark"><Mountain size={22} strokeWidth={1.8} /></span>
-          <span className="brand-copy">
-            <strong>CHARDHAM</strong>
-            <span>BOOKING ONLINE</span>
-          </span>
+          <Image
+            className="brand-logo"
+            src="/chardham-booking-online-logo.png"
+            alt="Chardham Booking Online, a part of VacationHolidays"
+            width={500}
+            height={159}
+            priority
+          />
         </Link>
         <button
           type="button"

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { business, navigation } from "@/lib/site";
 
@@ -8,14 +9,15 @@ export function SiteFooter() {
       <div className="shell footer-main">
         <div className="footer-brand">
           <Link href="/" className="brand brand-light">
-            <span className="brand-mark"><span>ॐ</span></span>
-            <span className="brand-copy">
-              <strong>CHARDHAM</strong>
-              <span>BOOKING ONLINE</span>
-            </span>
+            <Image
+              className="footer-logo"
+              src="/chardham-booking-online-logo.png"
+              alt="Chardham Booking Online, a part of VacationHolidays"
+              width={500}
+              height={159}
+            />
           </Link>
           <p>Thoughtful planning for a meaningful journey through the Garhwal Himalaya.</p>
-          <span className="footer-parent">A Part of VacationHolidays</span>
         </div>
         <div>
           <h2>Explore</h2>
