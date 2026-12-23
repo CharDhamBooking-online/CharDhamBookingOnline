@@ -14,6 +14,7 @@ export default function ChardhamByRoadPage() {
       title="Chardham Yatra by Road"
       description="Explore a road-based pilgrimage plan through Uttarakhand. Routes, travel time and arrangements depend on your dates and current conditions."
       image={dhams[1].image}
+      photoCredit={dhams[1].photoCredit}
       notice="Package prices, confirmed schedules, inclusions and vehicle availability have not been published. Please request current details before making travel arrangements."
       sections={[
         { heading: "About the road journey", paragraphs: ["A road itinerary can be discussed around your group size, preferred travel dates and comfort requirements. Mountain roads, weather and official travel advisories can affect the journey, so the final plan should be checked close to departure."] },

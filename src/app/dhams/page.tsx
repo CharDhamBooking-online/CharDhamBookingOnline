@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -22,12 +23,24 @@ export default function DhamsPage() {
             <div className="card-listing">
               {dhams.map((dham) => (
                 <article className="listing-card" key={dham.slug}>
-                  <div className="listing-card-image" role="img" aria-label={`${dham.name} Himalayan landscape`} style={{ backgroundImage: `url("${dham.image}")` }} />
+                  <Link className="listing-card-image" href={`/dhams/${dham.slug}`} aria-label={`Explore ${dham.name}`}>
+                    <Image
+                      src={dham.image}
+                      alt={`${dham.name} temple and its Himalayan setting`}
+                      fill
+                      sizes="(max-width: 560px) 100vw, 50vw"
+                    />
+                  </Link>
                   <div className="listing-card-body">
                     <span className="eyebrow">{dham.location}</span>
-                    <h2>{dham.name}</h2>
+                    <h2><Link href={`/dhams/${dham.slug}`}>{dham.name}</Link></h2>
                     <p>{dham.description}</p>
                     <Link className="text-link" href={`/dhams/${dham.slug}`}>Explore {dham.name} <ArrowUpRight size={16} /></Link>
+                    <p className="photo-credit">
+                      Photo: <a href={dham.photoCredit.sourceUrl} target="_blank" rel="noreferrer">{dham.photoCredit.author}</a>
+                      {" · "}<a href={dham.photoCredit.licenseUrl} target="_blank" rel="noreferrer">{dham.photoCredit.license}</a>
+                      {" · cropped for display"}
+                    </p>
                   </div>
                 </article>
               ))}
