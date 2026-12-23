@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Chardham Booking Online
 
-## Getting Started
+Next.js App Router website for Chardham Booking Online, a part of VacationHolidays.
 
-First, run the development server:
+## Requirements
 
-```bash
+- Node.js 20.9 or later
+- npm
+- Supabase project for enquiry storage
+- Resend account and a verified sender domain for enquiry emails
+
+## Local setup
+
+```powershell
+npm install
+Copy-Item .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set the environment variables in `.env.local` before testing enquiry submission. Do not commit `.env.local` or share secret keys in chat.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Supabase setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a Supabase project.
+2. Apply the SQL migration in `supabase/migrations/` using the Supabase CLI or SQL editor.
+3. Configure `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY`.
+4. Keep the service role key server-side only. It must never use a `NEXT_PUBLIC_` prefix.
+5. Create admin users through Supabase Auth, then add their user IDs to `public.admin_users` using a trusted database administrator account.
 
-## Learn More
+Public enquiry submission is disabled until Supabase and Resend are configured. The API validates requests server-side, rate-limits submissions by a hashed client address and returns an explicit unavailable state if required services are missing.
 
-To learn more about Next.js, take a look at the following resources:
+## Email setup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Configure `RESEND_API_KEY` and `RESEND_FROM_EMAIL`. The sender address must be verified with Resend. Enquiry notifications are sent to `support@chardhambookingonline.com`; customers receive an acknowledgement that clearly states an enquiry is not a booking confirmation.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Payments and production launch
 
-## Deploy on Vercel
+Razorpay credentials are optional and are not used to accept payments in this initial implementation. Keep payment collection disabled until business pricing, provider availability, cancellation terms and payment policy are approved. Do not enable payments by adding keys alone.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Legal pages are editable drafts and require business and legal review before publication. Hotel, vehicle, package pricing and provider inventory are not represented as confirmed. Review travel guidance and replace external photography with licensed, optimized brand assets before launch.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Verification
+
+```powershell
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
+## Deployment
+
+Deploy the Next.js application to Vercel or another Node.js-compatible host. Set the environment variables from `.env.example` in the deployment environment, apply the Supabase migration, verify the sender domain with Resend, and configure `https://chardhambookingonline.com` as the production domain. Verify the sitemap, robots file, contact details, database policies and email delivery before launch.
