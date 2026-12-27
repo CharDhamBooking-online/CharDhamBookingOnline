@@ -50,6 +50,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .main-nav { display: flex; align-items: center; gap: clamp(12px, 1.65vw, 23px); }
 .main-nav > a:not(.button) { color: #43515a; font-size: 11px; font-weight: 600; transition: color .2s ease; }
 .main-nav > a:not(.button):hover { color: var(--saffron); }
+.nav-dropdown { position: relative; }
+.nav-dropdown-trigger { display: inline-flex; align-items: center; gap: 5px; padding: 10px 0; border: 0; color: #43515a; background: transparent; font-size: 11px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.nav-dropdown-trigger:hover, .nav-dropdown-trigger:focus-visible { color: var(--saffron); }
+.nav-dropdown-trigger svg { transition: transform .2s ease; }
+.nav-dropdown.is-expanded .nav-dropdown-trigger svg { transform: rotate(180deg); }
+.nav-dropdown-menu { position: absolute; top: 100%; left: -15px; z-index: 30; display: grid; min-width: 220px; padding: 8px; border: 1px solid var(--line); background: var(--paper); box-shadow: 0 14px 28px rgba(16,44,67,.14); opacity: 0; visibility: hidden; transform: translateY(5px); transition: opacity .18s ease, transform .18s ease, visibility .18s ease; }
+.nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu, .nav-dropdown.is-expanded .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.nav-dropdown-menu a { display: flex; align-items: center; min-height: 42px; padding: 10px 12px; color: #43515a; font-size: 12px; transition: color .2s ease, background .2s ease; }
+.nav-dropdown-menu a:hover, .nav-dropdown-menu a:focus-visible { color: var(--navy); background: #f1f1ec; }
 .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 11px; padding: 0 21px; border: 1px solid transparent; border-radius: 2px; font-size: 12px; font-weight: 700; letter-spacing: .01em; transition: background .2s ease, color .2s ease, transform .2s ease; }
 .button:hover { transform: translateY(-2px); }
 .button-small { min-height: 40px; padding-inline: 15px; font-size: 11px; }
@@ -199,6 +208,81 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .photo-attribution { position: absolute; z-index: 2; right: max(21px, calc((100% - 1180px)/2)); bottom: 12px; color: rgba(255,255,255,.88); font-size: 9px; }
 .page-hero h1 { max-width: 760px; margin: 17px 0 12px; font-family: Georgia, serif; font-size: clamp(42px, 5.5vw, 65px); font-weight: 400; line-height: 1.1; }
 .page-hero p { max-width: 650px; margin: 0; color: #e0e7e5; font-size: 14px; line-height: 1.8; }
+.yatra-intro, .yatra-stay-section { background: var(--paper); }
+.yatra-packages-section, .yatra-dates-section { background: #f2f1eb; }
+.yatra-transport-section { background: #fff; }
+.yatra-intro .section-title, .yatra-packages-section .section-title, .yatra-dates-section .section-title, .yatra-transport-section .section-title, .yatra-stay-section .section-title { max-width: 760px; margin: 0 auto 42px; text-align: center; }
+.yatra-intro .section-title > p, .yatra-packages-section .section-title > p, .yatra-dates-section .section-title > p, .yatra-transport-section .section-title > p, .yatra-stay-section .section-title > p { margin-inline: auto; }
+.dham-card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.dham-card { overflow: hidden; border: 1px solid #ebeae4; background: #fff; }
+.yatra-image { position: relative; overflow: hidden; background: #dce3e1; }
+.yatra-image > img { object-fit: cover; transition: transform .35s ease; }
+.dham-card:hover .yatra-image > img, .yatra-package-card:hover .yatra-image > img, .transport-card:hover .yatra-image > img, .stay-card:hover .yatra-image > img { transform: scale(1.04); }
+.dham-card-image { height: 210px; }
+.dham-card-copy { padding: 19px 18px 17px; }
+.dham-location { display: flex; align-items: center; gap: 5px; color: #7a898b; font-size: 9px; letter-spacing: .02em; }
+.dham-card-copy h3, .yatra-package-copy h3, .transport-card-copy h3, .stay-card-copy h3 { margin: 9px 0 8px; color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: 22px; font-weight: 400; }
+.dham-card-copy p, .yatra-package-copy > p, .transport-card-copy p, .stay-card-copy p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.75; }
+.photo-credit { display: block; margin-top: 13px; color: #7a898b; font-size: 8px; line-height: 1.5; }
+.photo-credit:hover { color: var(--blue); }
+.package-jump-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 25px; }
+.package-jump-nav a { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 15px; border: 1px solid #dedfd9; color: var(--navy); background: #fbfaf7; font-size: 11px; font-weight: 700; transition: background .2s ease, border-color .2s ease; }
+.package-jump-nav a:hover { border-color: #c7a477; background: #fff; }
+.package-jump-nav svg { flex: 0 0 auto; }
+.yatra-package-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.yatra-package-card { scroll-margin-top: 18px; overflow: hidden; border: 1px solid #e5e4de; background: #fff; }
+.package-photo-grid { display: grid; height: 220px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 2px; }
+.package-photo-grid .yatra-image { min-height: 0; }
+.package-photo-grid.photo-count-2 { grid-template-rows: 1fr; }
+.package-photo-grid.photo-count-3 .yatra-image:first-child { grid-row: 1 / 3; }
+.yatra-package-copy { padding: 21px 22px 17px; }
+.yatra-package-copy h3 { margin-top: 8px; font-size: 25px; }
+.package-dham-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 15px 0 17px; padding: 0; list-style: none; }
+.package-dham-list li { padding: 6px 9px; color: #58696d; background: #f1f3f0; font-size: 9px; }
+.package-dham-list .package-choice { color: #8a5e2f; background: #f8f0e5; }
+.package-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 13px; border-top: 1px solid var(--line); color: #76552e; font-size: 11px; font-weight: 700; }
+.package-card-footer a { display: inline-flex; align-items: center; gap: 5px; color: var(--navy); }
+.package-card-footer a:hover { color: var(--saffron); }
+.yatra-dates-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.yatra-date-card { padding: 18px; border: 1px solid #e5e4de; background: #fff; }
+.yatra-date-card h3 { margin: 0 0 14px; color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: 19px; font-weight: 400; }
+.yatra-date-card p { display: flex; align-items: flex-start; gap: 9px; margin: 0; padding-top: 12px; border-top: 1px solid #efeee9; color: var(--muted); font-size: 10px; line-height: 1.6; }
+.yatra-date-card p + p { margin-top: 10px; }
+.yatra-date-card p svg { flex: 0 0 auto; margin-top: 1px; color: #a56c36; }
+.yatra-date-card p span { display: grid; gap: 3px; }
+.yatra-date-card strong { color: var(--navy); font-size: 10px; }
+.transport-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.transport-card { overflow: hidden; border: 1px solid #e8e9e3; background: var(--paper); }
+.transport-card-image { height: 218px; }
+.transport-card-image > img { object-position: center; }
+.transport-icon { position: absolute; right: 14px; bottom: 14px; display: grid; width: 42px; height: 42px; place-items: center; color: var(--navy); background: #fff; }
+.transport-card-copy { padding: 18px 20px 22px; }
+.transport-card-copy h3 { font-size: 20px; }
+.helicopter-only { grid-template-columns: minmax(0, 560px); justify-content: center; }
+.helicopter-card { display: grid; grid-template-columns: 180px 1fr; align-items: center; min-height: 190px; }
+.helicopter-illustration { display: grid; height: 100%; min-height: 190px; place-items: center; color: #fff; background: var(--navy); }
+.helicopter-card .transport-card-copy { padding: 25px; }
+.yatra-price-section { padding-block: 54px; color: #fff; background: var(--navy); }
+.yatra-price-panel { display: flex; align-items: center; justify-content: space-between; gap: 38px; }
+.yatra-price-panel > div { max-width: 720px; }
+.eyebrow-light { color: #f0c996; }
+.yatra-price-panel h2 { margin: 13px 0 10px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(29px, 4vw, 42px); font-weight: 400; line-height: 1.2; }
+.yatra-price-panel p { margin: 0; color: #d6e0df; font-size: 12px; line-height: 1.8; }
+.button-light { flex: 0 0 auto; color: var(--navy); background: #fff; }
+.button-light:hover { background: #f3e5d1; }
+.stay-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.stay-card { display: grid; grid-template-columns: .9fr 1.1fr; overflow: hidden; border: 1px solid #e8e9e3; background: #fff; }
+.stay-card-image { min-height: 260px; }
+.stay-card-copy { position: relative; padding: 25px 23px; }
+.stay-icon { display: grid; width: 38px; height: 38px; place-items: center; color: #a56c36; background: #f7f1e8; }
+.stay-status { display: block; margin-top: 18px; color: #8c6941; font-size: 9px; font-weight: 700; letter-spacing: .04em; }
+.stay-card-copy h3 { margin-top: 7px; }
+.yatra-footnote { margin: 20px 0 0; color: #7a898b; font-size: 10px; line-height: 1.7; text-align: center; }
+.yatra-contact-section { padding-block: 54px; background: #f2f1eb; }
+.yatra-contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.yatra-contact-inner h2 { margin: 9px 0 6px; color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 400; }
+.yatra-contact-inner p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.yatra-phone { color: var(--navy); font-size: 13px; font-weight: 700; white-space: nowrap; }
 .content-section { padding-block: 72px 100px; }
 .content-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 70px; align-items: start; }
 .content-main h2 { margin: 30px 0 12px; color: var(--navy); font-family: Georgia, serif; font-size: 29px; font-weight: 400; }
@@ -339,6 +423,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .shell { width: min(100% - 48px, 1180px); }
   .main-nav { gap: 12px; }
   .main-nav > a:not(.button) { font-size: 10px; }
+  .nav-dropdown-trigger { font-size: 10px; }
   .nav-cta { padding-inline: 11px; }
   .option-card { grid-template-columns: .9fr 1.1fr; }
   .option-copy { padding: 22px 18px; }
@@ -352,6 +437,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .main-nav { position: absolute; top: 100%; left: 0; right: 0; display: none; align-items: stretch; gap: 0; padding: 8px 21px 20px; background: var(--paper); box-shadow: 0 14px 20px rgba(16,44,67,.1); }
   .main-nav.is-open { display: flex; flex-direction: column; }
   .main-nav > a:not(.button) { padding: 12px 4px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .nav-dropdown { border-bottom: 1px solid var(--line); }
+  .nav-dropdown-trigger { width: 100%; min-height: 48px; justify-content: space-between; padding: 12px 4px; font-size: 13px; text-align: left; }
+  .nav-dropdown-menu { position: static; display: none; min-width: 0; padding: 0 0 6px 10px; border: 0; background: transparent; box-shadow: none; opacity: 1; visibility: visible; transform: none; transition: none; }
+  .nav-dropdown.is-expanded .nav-dropdown-menu { display: grid; }
+  .nav-dropdown-menu a { min-height: 44px; padding-inline: 12px; }
   .main-nav .nav-cta { margin-top: 13px; }
   .home-hero { min-height: 620px; }
   .hero-content h1 { font-size: clamp(43px, 8vw, 64px); }
@@ -373,6 +463,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .footer-brand { grid-column: 1 / -1; }
   .content-grid { grid-template-columns: 1fr; gap: 35px; }
   .contact-page-layout { grid-template-columns: 1fr; gap: 35px; }
+  .dham-card-grid, .yatra-dates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stay-card-grid { grid-template-columns: 1fr; }
+  .stay-card-image { min-height: 230px; }
+  .yatra-contact-inner { align-items: flex-start; flex-wrap: wrap; }
+  .yatra-contact-inner > div { flex-basis: 100%; }
   .admin-layout { grid-template-columns: 1fr; }
   .admin-sidebar { position: static; height: auto; padding: 14px 20px; }
   .admin-sidebar nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 14px; }
@@ -435,7 +530,25 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .legal-links { gap: 11px 16px; }
   .page-hero { min-height: 320px; }
   .page-hero h1 { font-size: 43px; }
+  .photo-attribution { right: 19px; bottom: 8px; max-width: calc(100% - 38px); font-size: 8px; }
   .content-section { padding-block: 52px 72px; }
+  .yatra-intro .section-title, .yatra-packages-section .section-title, .yatra-dates-section .section-title, .yatra-transport-section .section-title, .yatra-stay-section .section-title { margin-bottom: 28px; }
+  .dham-card-grid, .yatra-package-grid, .yatra-dates-grid, .transport-card-grid { grid-template-columns: 1fr; }
+  .dham-card-image { height: 230px; }
+  .package-jump-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .package-jump-nav a { min-height: 52px; padding-inline: 11px; font-size: 10px; }
+  .package-photo-grid { height: 200px; }
+  .transport-card-image { height: 230px; }
+  .helicopter-only { grid-template-columns: 1fr; }
+  .helicopter-card { grid-template-columns: 110px 1fr; }
+  .helicopter-illustration { min-height: 200px; }
+  .helicopter-illustration svg { width: 62px; }
+  .yatra-price-panel { align-items: flex-start; flex-direction: column; gap: 22px; }
+  .yatra-price-section { padding-block: 43px; }
+  .stay-card { grid-template-columns: 1fr; }
+  .stay-card-image { min-height: 220px; }
+  .yatra-contact-inner { flex-direction: column; align-items: flex-start; }
+  .yatra-contact-inner > div { flex-basis: auto; }
   .card-listing { grid-template-columns: 1fr; }
   .page-cta { align-items: flex-start; flex-direction: column; padding: 21px; }
   .contact-form-panel { padding: 21px 16px; }

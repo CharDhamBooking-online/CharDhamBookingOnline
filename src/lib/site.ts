@@ -10,10 +10,59 @@ export const business = {
     "https://wa.me/918077064895?text=Hello%2C%20I%27d%20like%20help%20planning%20a%20Chardham%20Yatra.",
 } as const;
 
+export const yatraCategories = [
+  {
+    id: "chardham-yatra",
+    title: "Chardham Yatra",
+    shortTitle: "Chardham",
+    description:
+      "Explore all four shrines: Yamunotri, Gangotri, Kedarnath and Badrinath.",
+    dhamSlugs: ["yamunotri", "gangotri", "kedarnath", "badrinath"],
+    priceLabel: "Price Coming Soon",
+  },
+  {
+    id: "teen-dham-yatra",
+    title: "Teen Dham Yatra",
+    shortTitle: "Teen Dham",
+    description:
+      "A three-dham route through Gangotri, Kedarnath and Badrinath.",
+    dhamSlugs: ["gangotri", "kedarnath", "badrinath"],
+    priceLabel: "Contact for Price",
+  },
+  {
+    id: "do-dham-yatra",
+    title: "Do Dham Yatra",
+    shortTitle: "Do Dham",
+    description:
+      "Plan a pilgrimage to Kedarnath and Badrinath.",
+    dhamSlugs: ["kedarnath", "badrinath"],
+    priceLabel: "Contact for Price",
+  },
+  {
+    id: "ek-dham-yatra",
+    title: "Ek Dham Yatra",
+    shortTitle: "Ek Dham",
+    description:
+      "Choose either Kedarnath or Badrinath for a single-dham journey.",
+    dhamSlugs: ["kedarnath", "badrinath"],
+    priceLabel: "Contact for Price",
+  },
+] as const;
+
+export const yatraNavigation = [
+  {
+    label: "Chardham by Road",
+    href: "/chardham-by-road",
+    options: yatraCategories.map(({ id, title }) => ({ id, label: title })),
+  },
+  {
+    label: "Chardham by Air",
+    href: "/chardham-by-air",
+    options: yatraCategories.map(({ id, title }) => ({ id, label: title })),
+  },
+] as const;
+
 export const navigation = [
-  { label: "Chardham by Road", href: "/chardham-by-road" },
-  { label: "Chardham by Air", href: "/chardham-by-air" },
-  { label: "All Dhams", href: "/dhams" },
   { label: "Travel Guide", href: "/travel-guide" },
   { label: "Our Hotels", href: "/hotels" },
   { label: "Our Transport", href: "/transport" },
@@ -27,7 +76,7 @@ export const dhams = [
     name: "Yamunotri",
     location: "Uttarkashi district, Uttarakhand",
     description:
-      "A Himalayan pilgrimage destination associated with the source region of the Yamuna. Check current access and route guidance before travel.",
+      "A sacred Himalayan shrine associated with the Yamuna River and the Chardham pilgrimage. Check current access and route guidance before travel.",
     image: "/images/dhams/yamunotri.jpg",
     photoCredit: {
       author: "Mayank.choudha",
@@ -41,7 +90,7 @@ export const dhams = [
     name: "Gangotri",
     location: "Uttarkashi district, Uttarakhand",
     description:
-      "A revered pilgrimage town in the Garhwal Himalaya. Local conditions and seasonal access can change.",
+      "A revered pilgrimage site associated with the Ganga in Uttarkashi district. Local conditions and seasonal access can change.",
     image: "/images/dhams/gangotri.jpg",
     photoCredit: {
       author: "Sanjeev travelgrapher",
@@ -55,7 +104,7 @@ export const dhams = [
     name: "Kedarnath",
     location: "Rudraprayag district, Uttarakhand",
     description:
-      "A high-altitude Himalayan pilgrimage destination. Plan for changing weather, altitude and official travel advisories.",
+      "A sacred Shiva temple in the Garhwal Himalaya. Plan for changing weather, altitude and official travel advisories.",
     image: "/images/dhams/kedarnath.jpg",
     photoCredit: {
       author: "Shivam Kumar 766",
@@ -69,7 +118,7 @@ export const dhams = [
     name: "Badrinath",
     location: "Chamoli district, Uttarakhand",
     description:
-      "A Himalayan pilgrimage town in Uttarakhand. Verify current opening information and road conditions before departure.",
+      "A pilgrimage town in Chamoli district, on the Alaknanda River. Verify current opening information and road conditions before departure.",
     image: "/images/dhams/badrinath.jpg",
     photoCredit: {
       author: "Shikharsaxena1618",
@@ -77,6 +126,64 @@ export const dhams = [
       license: "CC BY-SA 3.0",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
     },
+  },
+] as const;
+
+export const yatraDates = dhams.map(({ slug, name }) => ({
+  slug,
+  name,
+  opening2027: "Dates to be announced",
+  closing2026: "Dates to be announced",
+}));
+
+export const yatraPriceNotice = "Updated package rates coming soon";
+
+export const roadVehicles = [
+  {
+    title: "Chardham Yatra by Car",
+    description:
+      "Discuss a private car option for your group and route. Vehicle details and availability are confirmed for your dates.",
+    image: "/images/dhams/tour-car.jpg",
+    alt: "Representative private car on a road",
+  },
+  {
+    title: "Chardham Yatra by Innova / SUV",
+    description:
+      "Ask about SUV travel for your pilgrimage. The assigned vehicle and terms are confirmed after enquiry.",
+    image: "/images/dhams/tour-suv.jpg",
+    alt: "Representative SUV in a mountain landscape",
+  },
+  {
+    title: "Chardham Yatra by Traveller / Bus",
+    description:
+      "Enquire about group transport options. Seating, vehicle type and availability depend on your group and travel dates.",
+    image: "/images/dhams/tour-traveller.jpg",
+    alt: "Representative coach bus",
+  },
+] as const;
+
+export const helicopterOption = {
+  title: "Chardham Yatra by Helicopter",
+  description:
+    "Enquire about helicopter-based travel planning. Operator, route, schedule, fares and availability must be confirmed directly before travel.",
+} as const;
+
+export const accommodationOverview = [
+  {
+    title: "Accommodation",
+    description:
+      "Stay details, property names, room types and availability will be added after the client confirms the information for publication.",
+    image: "/images/dhams/badrinath.jpg",
+    alt: "Badrinath Temple at night",
+    status: "Property details coming soon",
+  },
+  {
+    title: "Food & meal plans",
+    description:
+      "Meal options and inclusions will be confirmed for each itinerary. Please ask the travel team about dietary requirements.",
+    image: "/images/dhams/gangotri.jpg",
+    alt: "Gangotri Temple beside the Himalayan landscape",
+    status: "Meal details to be confirmed",
   },
 ] as const;
 

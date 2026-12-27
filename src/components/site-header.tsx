@@ -3,11 +3,17 @@
 import Link from "next/link";
 import { useState } from "react";
 import Image from "next/image";
-import { Menu, Phone, X } from "lucide-react";
-import { business, navigation } from "@/lib/site";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
+import { business, navigation, yatraNavigation } from "@/lib/site";
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+
+  function closeMenus() {
+    setMenuOpen(false);
+    setOpenDropdown(null);
+  }
 
   return (
     <header className="site-header">
@@ -25,7 +31,7 @@ export function SiteHeader() {
           href="/"
           className="brand"
           aria-label="Chardham Booking Online home"
-          onClick={() => setMenuOpen(false)}
+          onClick={closeMenus}
         >
           <Image
             className="brand-logo"
@@ -42,7 +48,10 @@ export function SiteHeader() {
           aria-expanded={menuOpen}
           aria-controls="primary-navigation"
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={() => {
+            setMenuOpen((open) => !open);
+            setOpenDropdown(null);
+          }}
         >
           {menuOpen ? <X size={23} /> : <Menu size={23} />}
         </button>
@@ -51,12 +60,40 @@ export function SiteHeader() {
           className={`main-nav${menuOpen ? " is-open" : ""}`}
           aria-label="Main navigation"
         >
+          {yatraNavigation.map((item) => (
+            <div
+              className={`nav-dropdown${openDropdown === item.href ? " is-expanded" : ""}`}
+              key={item.href}
+            >
+              <button
+                type="button"
+                className="nav-dropdown-trigger"
+                aria-expanded={openDropdown === item.href}
+                aria-controls={`${item.href.slice(1)}-submenu`}
+                onClick={() => setOpenDropdown((open) => open === item.href ? null : item.href)}
+              >
+                {item.label}
+                <ChevronDown size={14} aria-hidden="true" />
+              </button>
+              <div className="nav-dropdown-menu" id={`${item.href.slice(1)}-submenu`}>
+                {item.options.map((option) => (
+                  <Link
+                    href={`${item.href}#${option.id}`}
+                    key={option.id}
+                    onClick={closeMenus}
+                  >
+                    {option.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
           {navigation.map((item) => (
-            <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+            <Link key={item.href} href={item.href} onClick={closeMenus}>
               {item.label}
             </Link>
           ))}
-          <Link className="button button-small nav-cta" href="/contact" onClick={() => setMenuOpen(false)}>
+          <Link className="button button-small nav-cta" href="/contact" onClick={closeMenus}>
             Plan your yatra <span aria-hidden="true">↗</span>
           </Link>
         </nav>
