@@ -145,6 +145,59 @@ export const dhams = [
   },
 ] as const;
 
+export const homeHeroSlides = [
+  {
+    kicker: "KEDARNATH · GARHWAL HIMALAYA",
+    title: "Begin your divine journey",
+    emphasizedTitle: "with a little more ease.",
+    description:
+      "Thoughtful travel planning for your Chardham Yatra—built around your group, your pace and the latest travel guidance.",
+    image: dhams[2].image,
+    imageAlt: "Kedarnath Temple beneath snow-covered Himalayan peaks",
+    photoCredit: dhams[2].photoCredit,
+  },
+  {
+    kicker: "CHOPTA · UTTARAKHAND",
+    title: "Find your quiet",
+    emphasizedTitle: "in the high Himalaya.",
+    description:
+      "Take in the mountain scenery around Chopta and Tungnath, and plan your journey with care.",
+    image: "/images/home-carousel/chopta-tungnath.jpg",
+    imageAlt: "Tungnath Temple surrounded by the Himalayan landscape",
+    photoCredit: {
+      author: "The Vacation Holidays",
+      sourceUrl: "https://thevacationholidays.com/",
+      license: null,
+      licenseUrl: null,
+    },
+  },
+  {
+    kicker: "MUSSOORIE · UTTARAKHAND",
+    title: "Let the hills",
+    emphasizedTitle: "set a gentler pace.",
+    description:
+      "Explore Uttarakhand’s mountain towns and landscapes, with a journey shaped around what matters to you.",
+    image: "/images/home-carousel/mussoorie.png",
+    imageAlt: "Mussoorie hillside town surrounded by green Himalayan foothills",
+    photoCredit: {
+      author: "The Vacation Holidays",
+      sourceUrl: "https://thevacationholidays.com/",
+      license: null,
+      licenseUrl: null,
+    },
+  },
+  {
+    kicker: "GANGOTRI · UTTARAKHAND",
+    title: "Make room for",
+    emphasizedTitle: "the moments that matter.",
+    description:
+      "From sacred shrines to the mountain roads between them, start with clear information and a thoughtful plan.",
+    image: dhams[1].image,
+    imageAlt: "Gangotri Temple beside the forested Himalayan mountains",
+    photoCredit: dhams[1].photoCredit,
+  },
+] as const;
+
 export const yatraDates = dhams.map(({ slug, name }) => ({
   slug,
   name,

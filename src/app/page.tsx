@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   BadgeCheck,
@@ -13,6 +12,7 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { HomeHeroCarousel } from "@/components/home-hero-carousel";
 import { SectionTitle } from "@/components/section-title";
 import { business, dhams, packages } from "@/lib/site";
 
@@ -33,25 +33,11 @@ export default function Home() {
     <>
       <SiteHeader />
       <main>
-        <section className="home-hero">
-          <div className="hero-image" role="img" aria-label="Mountain peaks in the Himalaya at sunrise" />
-          <div className="hero-shade" />
-          <div className="shell hero-content">
-            <div className="hero-kicker"><span /> PILGRIMAGE, PLANNED WITH CARE</div>
-            <h1>Begin your divine journey<br /><em>with a little more ease.</em></h1>
-            <p>Thoughtful travel planning for your Chardham Yatra—built around your group, your pace and the latest travel guidance.</p>
-            <div className="hero-actions">
-              <Link className="button button-saffron" href="/contact">Plan your yatra <ArrowUpRight size={17} /></Link>
-              <Link className="button button-ghost" href="/dhams">Explore the four dhams <ArrowRight size={17} /></Link>
-            </div>
-            <a className="hero-scroll" href="#journey-options"><ArrowDown size={14} /> SCROLL TO EXPLORE</a>
-          </div>
-          <div className="hero-note"><span className="note-line" /> A PART OF VACATIONHOLIDAYS</div>
-        </section>
+        <HomeHeroCarousel />
 
         <section className="intro-section section-pad">
           <div className="shell intro-grid">
-            <div className="intro-marker"><span>THE HIMALAYAN<br />PILGRIMAGE</span><strong>01 <i>/ 04</i></strong></div>
+            <div className="intro-marker"><span>THE HIMALAYAN<br />PILGRIMAGE</span></div>
             <div className="intro-copy">
               <span className="eyebrow">A journey that deserves care</span>
               <h2>Make room for the moments<br />that matter along the way.</h2>
