@@ -78,7 +78,7 @@ export function SiteHeader() {
               <div className="nav-dropdown-menu" id={`${item.href.slice(1)}-submenu`}>
                 {item.options.map((option) => (
                   <Link
-                    href={`${item.href}#${option.id}`}
+                    href={option.href}
                     key={option.id}
                     onClick={closeMenus}
                   >

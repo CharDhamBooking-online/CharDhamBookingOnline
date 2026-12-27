@@ -49,16 +49,32 @@ export const yatraCategories = [
   },
 ] as const;
 
+export type YatraMode = "road" | "air";
+
+export const getYatraCategory = (categoryId: string) =>
+  yatraCategories.find((category) => category.id === categoryId);
+
+export const getYatraPath = (mode: YatraMode, categoryId: string) =>
+  `/chardham-by-${mode}/${categoryId}`;
+
 export const yatraNavigation = [
   {
     label: "Chardham by Road",
     href: "/chardham-by-road",
-    options: yatraCategories.map(({ id, title }) => ({ id, label: title })),
+    options: yatraCategories.map(({ id, title }) => ({
+      id,
+      label: title,
+      href: getYatraPath("road", id),
+    })),
   },
   {
     label: "Chardham by Air",
     href: "/chardham-by-air",
-    options: yatraCategories.map(({ id, title }) => ({ id, label: title })),
+    options: yatraCategories.map(({ id, title }) => ({
+      id,
+      label: title,
+      href: getYatraPath("air", id),
+    })),
   },
 ] as const;
 
@@ -142,23 +158,23 @@ export const roadVehicles = [
   {
     title: "Chardham Yatra by Car",
     description:
-      "Discuss a private car option for your group and route. Vehicle details and availability are confirmed for your dates.",
+      "Representative photo of a car used for pilgrimage travel. The actual vehicle and availability must be confirmed for your dates.",
     image: "/images/dhams/tour-car.jpg",
-    alt: "Representative private car on a road",
+    alt: "White car used for pilgrimage travel",
   },
   {
     title: "Chardham Yatra by Innova / SUV",
     description:
-      "Ask about SUV travel for your pilgrimage. The assigned vehicle and terms are confirmed after enquiry.",
+      "Representative Innova photo from VacationHolidays. The assigned vehicle and travel terms are confirmed after enquiry.",
     image: "/images/dhams/tour-suv.jpg",
-    alt: "Representative SUV in a mountain landscape",
+    alt: "Toyota Innova photographed in a mountain landscape",
   },
   {
     title: "Chardham Yatra by Traveller / Bus",
     description:
-      "Enquire about group transport options. Seating, vehicle type and availability depend on your group and travel dates.",
+      "Representative Traveller photo from VacationHolidays. Seating, vehicle type and availability depend on your group and dates.",
     image: "/images/dhams/tour-traveller.jpg",
-    alt: "Representative coach bus",
+    alt: "White Force Traveller minibus parked roadside",
   },
 ] as const;
 
@@ -166,6 +182,8 @@ export const helicopterOption = {
   title: "Chardham Yatra by Helicopter",
   description:
     "Enquire about helicopter-based travel planning. Operator, route, schedule, fares and availability must be confirmed directly before travel.",
+  image: "/images/dhams/tour-helicopter.jpg",
+  alt: "Helicopter in a Himalayan mountain landscape",
 } as const;
 
 export const accommodationOverview = [
@@ -173,16 +191,12 @@ export const accommodationOverview = [
     title: "Accommodation",
     description:
       "Stay details, property names, room types and availability will be added after the client confirms the information for publication.",
-    image: "/images/dhams/badrinath.jpg",
-    alt: "Badrinath Temple at night",
     status: "Property details coming soon",
   },
   {
     title: "Food & meal plans",
     description:
       "Meal options and inclusions will be confirmed for each itinerary. Please ask the travel team about dietary requirements.",
-    image: "/images/dhams/gangotri.jpg",
-    alt: "Gangotri Temple beside the Himalayan landscape",
     status: "Meal details to be confirmed",
   },
 ] as const;
