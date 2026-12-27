@@ -22,7 +22,7 @@ export default async function AdminEnquiriesPage({
   const search = (params.q ?? "").replace(/[^a-zA-Z0-9 @+_-]/g, "").slice(0, 60);
   let query = supabase
     .from("enquiries")
-    .select("id, reference, full_name, mobile, email, travel_option, preferred_date, adults, children, pickup_location, status, created_at", { count: "exact" })
+    .select("id, reference, full_name, mobile, email, travel_option, package_name, preferred_date, adults, children, pickup_location, status, created_at", { count: "exact" })
     .order("created_at", { ascending: false });
   if (status) query = query.eq("status", status);
   if (search) query = query.or(`reference.ilike.%${search}%,full_name.ilike.%${search}%,mobile.ilike.%${search}%`);
@@ -63,7 +63,7 @@ export default async function AdminEnquiriesPage({
                 {enquiries.map((item) => (
                   <tr key={item.id}>
                     <td><strong>{item.reference}</strong><small>{item.full_name}</small><small><a href={`tel:${item.mobile}`}>{item.mobile}</a></small><small><a href={`mailto:${item.email}`}>{item.email}</a></small></td>
-                    <td>{item.travel_option === "air" ? "Air / helicopter" : "Road"}<small>{item.adults} adult(s) · {item.children} child(ren)</small><small>Travel date: {item.preferred_date}</small><small>Pickup: {item.pickup_location}</small></td>
+                    <td>{item.travel_option === "air" ? "Air / helicopter" : "Road"}<small>Explore: {item.package_name ?? "Not specified"}</small><small>{item.adults} adult(s) · {item.children} child(ren)</small><small>Travel date: {item.preferred_date}</small><small>Pickup: {item.pickup_location}</small></td>
                     <td>{new Date(item.created_at).toLocaleDateString("en-IN")}</td>
                     <td><span className={`status-pill status-${item.status}`}>{item.status}</span></td>
                     <td>

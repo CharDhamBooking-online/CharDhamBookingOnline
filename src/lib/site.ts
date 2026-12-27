@@ -10,9 +10,16 @@ export const business = {
     "https://wa.me/918077064895?text=Hello%2C%20I%27d%20like%20help%20planning%20a%20Chardham%20Yatra.",
 } as const;
 
+export const yatraCategoryIds = [
+  "chardham-yatra",
+  "teen-dham-yatra",
+  "do-dham-yatra",
+  "ek-dham-yatra",
+] as const;
+
 export const yatraCategories = [
   {
-    id: "chardham-yatra",
+    id: yatraCategoryIds[0],
     title: "Chardham Yatra",
     shortTitle: "Chardham",
     description:
@@ -21,7 +28,7 @@ export const yatraCategories = [
     priceLabel: "Price Coming Soon",
   },
   {
-    id: "teen-dham-yatra",
+    id: yatraCategoryIds[1],
     title: "Teen Dham Yatra",
     shortTitle: "Teen Dham",
     description:
@@ -30,7 +37,7 @@ export const yatraCategories = [
     priceLabel: "Contact for Price",
   },
   {
-    id: "do-dham-yatra",
+    id: yatraCategoryIds[2],
     title: "Do Dham Yatra",
     shortTitle: "Do Dham",
     description:
@@ -39,7 +46,7 @@ export const yatraCategories = [
     priceLabel: "Contact for Price",
   },
   {
-    id: "ek-dham-yatra",
+    id: yatraCategoryIds[3],
     title: "Ek Dham Yatra",
     shortTitle: "Ek Dham",
     description:

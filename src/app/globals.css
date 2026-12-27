@@ -378,6 +378,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .form-grid textarea { min-height: 84px; resize: vertical; }
 .form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(66,108,122,.12); }
 .form-span { grid-column: 1 / -1; }
+.package-options { min-width: 0; margin: 0; padding: 0; border: 0; }
+.package-options legend { margin-bottom: 8px; color: #42515a; font-size: 10px; font-weight: 700; }
+.package-options legend span { color: #78858a; font-weight: 400; }
+.package-option-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.package-choice { display: flex !important; align-items: flex-start; gap: 8px !important; min-height: 40px; padding: 10px; border: 1px solid #dfe2de; background: #fff; color: #42515a; font-size: 11px !important; font-weight: 500 !important; cursor: pointer; }
+.package-choice input, .consent-label input { width: 16px; min-width: 16px; min-height: 16px; margin: 1px 0 0; padding: 0; accent-color: var(--blue); }
+.package-choice > span, .consent-label > span { display: block; color: #42515a; line-height: 1.5; }
+.consent-label { display: flex !important; grid-template-columns: auto 1fr; align-items: flex-start; gap: 9px !important; color: #42515a; font-size: 11px !important; font-weight: 400 !important; line-height: 1.7; }
+.consent-label a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+.consent-label .field-error { display: block; }
 .field-error { color: #a53d2d; font-size: 10px; font-weight: 400; line-height: 1.4; }
 .honeypot { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 .form-response { margin: 0; padding: 12px 14px; font-size: 12px; line-height: 1.7; }
@@ -627,6 +637,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .contact-form-panel { padding: 21px 16px; }
   .form-grid { grid-template-columns: 1fr; gap: 12px; }
   .form-span { grid-column: auto; }
+  .package-option-list { grid-template-columns: 1fr; }
   .map-wrap { height: 280px; margin-top: 28px; }
   .travel-guide-page .content-section { padding-block: 40px 54px; }
   .travel-guide-page .content-main { grid-template-columns: 1fr; gap: 14px; }

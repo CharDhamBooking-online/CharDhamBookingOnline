@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { yatraCategoryIds } from "@/lib/site";
 
 export const enquirySchema = z.object({
   fullName: z.string().trim().min(2, "Enter your name").max(100),
@@ -12,7 +13,13 @@ export const enquirySchema = z.object({
     }, "Enter a valid phone number"),
   email: z.string().trim().email("Enter a valid email address").max(254),
   travelOption: z.enum(["road", "air"], { message: "Choose a travel option" }),
-  selectedPackage: z.string().trim().max(120).optional().default(""),
+  selectedPackages: z
+    .array(z.enum(yatraCategoryIds))
+    .max(yatraCategoryIds.length)
+    .refine((ids) => new Set(ids).size === ids.length, "Choose each package only once")
+    .optional()
+    .default([]),
+  messagingConsent: z.boolean().refine((consented) => consented, "Please consent to WhatsApp and SMS updates"),
   preferredDate: z.string().date("Choose a valid travel date"),
   adults: z.number().int().min(1).max(30),
   children: z.number().int().min(0).max(30),

@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { enquirySchema, type EnquiryFormValues, type EnquiryInput } from "@/lib/enquiry-schema";
+import { yatraCategories } from "@/lib/site";
 
 export function EnquiryForm() {
   const router = useRouter();
@@ -19,6 +21,8 @@ export function EnquiryForm() {
     resolver: zodResolver(enquirySchema),
     defaultValues: {
       travelOption: "road",
+      selectedPackages: [],
+      messagingConsent: false,
       adults: 1,
       children: 0,
     },
@@ -35,21 +39,29 @@ export function EnquiryForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...values, submissionId: requestId }),
       });
-      const data: { message?: string; reference?: string; saved?: boolean } = await response.json();
+      const data: {
+        message?: string;
+        reference?: string;
+        saved?: boolean;
+        phoneNotificationState?: "not-configured" | "partial";
+      } = await response.json();
 
       if (!response.ok) {
         setResponseKind("error");
         setResponseMessage(
           data.message ??
             (data.saved
-              ? `Your enquiry was recorded as ${data.reference}, but we could not complete its email notifications. Please call us to confirm it.`
+              ? `Your enquiry was recorded as ${data.reference}, but we could not complete its notifications. Please call us to confirm it.`
               : "We could not submit your enquiry. Please try again or contact us directly."),
         );
         return;
       }
 
       if (data.reference) {
-        router.push(`/enquiry-received/${encodeURIComponent(data.reference)}`);
+        const notificationQuery = data.phoneNotificationState
+          ? `?notification=${data.phoneNotificationState}`
+          : "";
+        router.push(`/enquiry-received/${encodeURIComponent(data.reference)}${notificationQuery}`);
         return;
       }
       setResponseMessage("Your enquiry was received, but we could not open its reference page. Please contact us to follow up.");
@@ -69,7 +81,7 @@ export function EnquiryForm() {
         </label>
         <label>
           Mobile number <span>*</span>
-          <input type="tel" autoComplete="tel" {...register("mobile")} />
+          <input type="tel" autoComplete="tel" placeholder="+91 98765 43210" {...register("mobile")} />
           {errors.mobile && <small className="field-error">{errors.mobile.message}</small>}
         </label>
         <label>
@@ -85,15 +97,22 @@ export function EnquiryForm() {
           </select>
           {errors.travelOption && <small className="field-error">{errors.travelOption.message}</small>}
         </label>
+        <fieldset className="package-options" aria-describedby={errors.selectedPackages ? "selected-packages-error" : undefined}>
+          <legend>What would you like to explore? <span>(select all that apply)</span></legend>
+          <div className="package-option-list">
+            {yatraCategories.map((category) => (
+              <label className="package-choice" key={category.id}>
+                <input type="checkbox" value={category.id} {...register("selectedPackages")} />
+                <span>{category.title}</span>
+              </label>
+            ))}
+          </div>
+          {errors.selectedPackages && <small className="field-error" id="selected-packages-error">{errors.selectedPackages.message}</small>}
+        </fieldset>
         <label>
           Preferred travel date <span>*</span>
           <input type="date" {...register("preferredDate")} />
           {errors.preferredDate && <small className="field-error">{errors.preferredDate.message}</small>}
-        </label>
-        <label>
-          Package (if known)
-          <input placeholder="Optional" {...register("selectedPackage")} />
-          {errors.selectedPackage && <small className="field-error">{errors.selectedPackage.message}</small>}
         </label>
         <label>
           Adults <span>*</span>
@@ -120,6 +139,14 @@ export function EnquiryForm() {
           <textarea rows={3} {...register("message")} />
           {errors.message && <small className="field-error">{errors.message.message}</small>}
         </label>
+        <label className="consent-label form-span">
+          <input type="checkbox" {...register("messagingConsent")} />
+          <span>
+            I agree to receive both WhatsApp and SMS messages for this enquiry and related updates on the mobile number above.
+            See our <Link href="/privacy-policy">privacy policy</Link>.
+            {errors.messagingConsent && <small className="field-error">{errors.messagingConsent.message}</small>}
+          </span>
+        </label>
         <label className="honeypot" aria-hidden="true" tabIndex={-1}>
           Website <input tabIndex={-1} autoComplete="off" {...register("website")} />
         </label>
@@ -132,7 +159,7 @@ export function EnquiryForm() {
       <button className="button button-saffron" type="submit" disabled={isSubmitting}>
         {isSubmitting ? "Sending enquiry…" : "Send enquiry"}
       </button>
-      <p className="form-disclaimer">Your enquiry is not a confirmed booking. Availability, itinerary and terms are confirmed separately.</p>
+      <p className="form-disclaimer">Your enquiry is not a confirmed booking. Availability, itinerary and terms are confirmed separately. Message and data rates may apply.</p>
     </form>
   );
 }
