@@ -9,23 +9,67 @@ export const metadata: Metadata = {
 
 export default function TravelGuidePage() {
   return (
-    <ContentPage
-      eyebrow="Prepare with care"
-      title="Chardham Travel Guide"
-      description="A practical starting point for your journey. Conditions and official instructions can change, so verify current information before travel."
-      image={dhams[0].image}
-      notice="This guide is general information, not an official advisory. Registration rules, opening dates, road access and weather information may change. Check current government and local authority instructions."
-      sections={[
-        { heading: "Planning your travel dates", paragraphs: ["Check official announcements and current weather forecasts before choosing dates. Seasonal access and road conditions can vary. Build flexibility into your plan and avoid relying on an old itinerary or schedule."] },
-        { heading: "Registration and documents", paragraphs: ["Review the current official registration process and document requirements before departure. Keep identification and any required confirmations accessible, and make sure details match your travel documents."] },
-        { heading: "Clothing and packing", bullets: ["Pack layers suitable for changing temperatures and rain.", "Bring comfortable footwear suitable for your planned route.", "Carry personal medication, essential prescriptions and a basic first-aid kit.", "Keep important documents, a charged phone and emergency contacts accessible."] },
-        { heading: "Health, fitness and altitude", paragraphs: ["Mountain travel can be physically demanding, and altitude may affect people differently. Discuss travel plans with a qualified medical professional if you have health concerns. Ascend at a manageable pace, rest as needed and seek medical help if you feel unwell."] },
-        { heading: "Road and helicopter travel", paragraphs: ["Road travel may be affected by traffic, landslides, weather or local restrictions. Helicopter schedules and operations are subject to provider and safety decisions, including weather. Confirm the latest route, operator instructions and cancellation terms directly before travelling."] },
-        { heading: "Stay informed", bullets: ["Follow official travel, weather and emergency advisories.", "Share your itinerary with someone you trust.", "Follow instructions from authorities and service operators.", "Keep extra time in your schedule for unexpected changes."] },
-        { heading: "Travel dos", bullets: ["Check current registration requirements, opening dates, weather and route advisories before leaving.", "Carry valid identification, prescribed medicines, suitable layers, water and a charged phone.", "Travel at a manageable pace, take rest breaks and tell your group if you feel unwell.", "Follow instructions from local authorities and service operators, and use designated routes.", "Keep emergency contacts and an offline copy of your itinerary available.", "Carry your waste until you find a suitable disposal point."] },
-        { heading: "Travel don'ts", bullets: ["Don't rely on old itineraries, social posts or unconfirmed schedules as current official information.", "Don't ignore closures, safety instructions or weather-related travel warnings.", "Don't continue strenuous travel if you feel unwell; stop and seek appropriate medical help.", "Don't litter, damage religious or heritage sites, or disturb local wildlife.", "Don't depend on mobile coverage being available throughout the route.", "Don't use travel services whose operator details and safety instructions you cannot verify."] },
-      ]}
-      cta={false}
-    />
+    <div className="travel-guide-page">
+      <ContentPage
+        eyebrow="Prepare with care"
+        title="Chardham Travel Guide"
+        description="A calmer, safer pilgrimage starts with a few simple checks. Use these pointers to prepare, then confirm current guidance before you set out."
+        image={dhams[0].image}
+        notice="A quick planning guide, not an official advisory. Requirements and conditions can change; check current government and local instructions before travel."
+        sections={[
+          {
+            heading: "Before you go",
+            bullets: [
+              "Confirm official opening dates, route access and current registration or document requirements.",
+              "Keep your ID and required confirmations somewhere easy to reach.",
+              "Leave room in your schedule for weather, road and service changes.",
+            ],
+          },
+          {
+            heading: "Pack for changing weather",
+            bullets: [
+              "Bring warm layers, rain protection and comfortable footwear for your route.",
+              "Pack prescribed medicines, water and a charged phone.",
+              "Keep travel documents and emergency contacts close at hand.",
+            ],
+          },
+          {
+            heading: "Look after your health",
+            bullets: [
+              "Choose a manageable pace and take breaks when you need them.",
+              "If you have health concerns, discuss your plans with a qualified medical professional before travelling.",
+              "If you feel unwell, stop and seek appropriate medical help rather than pushing on.",
+            ],
+          },
+          {
+            heading: "Road and helicopter journeys",
+            bullets: [
+              "Check routes, operator details, safety instructions and cancellation terms directly.",
+              "Weather, traffic, landslides or local restrictions can change travel plans.",
+              "Follow the latest instructions from authorities and service operators.",
+            ],
+          },
+          {
+            heading: "Travel dos",
+            bullets: [
+              "Share your itinerary with someone you trust and keep an offline copy.",
+              "Stay on designated routes and follow current official guidance.",
+              "Carry your rubbish to a suitable disposal point and respect local communities, shrines and wildlife.",
+            ],
+          },
+          {
+            heading: "Travel don'ts",
+            bullets: [
+              "Don't rely on old itineraries or unconfirmed online schedules.",
+              "Don't ignore closures, weather alerts or safety instructions.",
+              "Don't continue strenuous travel when unwell; stop and seek medical help.",
+              "Don't litter, damage heritage sites or depend only on mobile coverage.",
+              "Don't book a service until you have checked the operator's details and safety instructions.",
+            ],
+          },
+        ]}
+        cta={false}
+      />
+    </div>
   );
 }
