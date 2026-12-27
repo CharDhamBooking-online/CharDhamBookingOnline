@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -23,12 +23,16 @@ export default function ContactPage() {
               <span className="eyebrow">Get in touch</span>
               <h2>Start with a conversation.</h2>
               <p>Tell us what you are considering, and include your preferred travel dates and group size if you know them.</p>
-              <a href={business.phoneHref}><Phone /><span><small>Call us</small><strong>{business.phone}</strong></span></a>
+              <a href={business.phoneHref} aria-label={`Call ${business.phone}`}><Phone /><span><small>Call us</small><strong>{business.phone}</strong></span></a>
               <a href={`mailto:${business.email}`}><Mail /><span><small>Email</small><strong>{business.email}</strong></span></a>
               <a href={contactMapHref} target="_blank" rel="noreferrer"><MapPin /><span><small>Visit our office</small><strong>{business.address}</strong></span></a>
-              <a className="button button-saffron contact-whatsapp" href={business.whatsappHref} target="_blank" rel="noreferrer">Enquire on WhatsApp <span aria-hidden="true">↗</span></a>
+              <a className="button button-saffron contact-whatsapp" href={business.whatsappHref} target="_blank" rel="noreferrer" aria-label="Open WhatsApp to enquire">
+                <MessageCircle size={18} aria-hidden="true" />
+                Enquire on WhatsApp
+                <span aria-hidden="true">↗</span>
+              </a>
             </div>
-            <div className="contact-form-panel">
+            <div className="contact-form-panel" id="enquiry-form">
               <h2>Send us an enquiry</h2>
               <p>Share your travel preferences and our team will follow up about the details.</p>
               <EnquiryForm />

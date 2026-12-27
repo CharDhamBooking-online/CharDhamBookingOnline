@@ -120,7 +120,7 @@ export default function Home() {
               <span className="eyebrow eyebrow-light">Our approach</span>
               <h2>Good planning.<br /><em>Honest answers.</em></h2>
               <p>We believe a better journey starts with clear expectations—not big promises.</p>
-              <Link className="button button-outline-light" href="/contact">Talk to our team <ArrowUpRight size={16} /></Link>
+              <Link className="button button-outline-light" href="/contact#enquiry-form">Talk to our team <ArrowUpRight size={16} /></Link>
             </div>
             <div className="promise-list">
               <div><Compass /><span><strong>Options, clearly explained</strong><small>Understand road and helicopter enquiry options before deciding.</small></span></div>
@@ -160,7 +160,7 @@ export default function Home() {
               <SectionTitle eyebrow="Questions, answered" title="Before you plan">
                 A few helpful details to make your first conversation easier.
               </SectionTitle>
-              <Link className="text-link" href="/contact">Ask us a question <ArrowUpRight size={16} /></Link>
+              <Link className="text-link" href="/contact#enquiry-form">Ask us a question <ArrowUpRight size={16} /></Link>
             </div>
             <div className="faq-list">
               {questions.map(([question, answer]) => (
@@ -177,7 +177,7 @@ export default function Home() {
           <div className="shell contact-cta-inner">
             <div><span className="eyebrow eyebrow-light">Your journey starts here</span><h2>Let’s talk about your<br /><em>Chardham plans.</em></h2></div>
             <div className="cta-actions">
-              <Link className="button button-saffron" href="/contact">Send an enquiry <ArrowUpRight size={17} /></Link>
+              <Link className="button button-saffron" href="/contact#enquiry-form">Send an enquiry <ArrowUpRight size={17} /></Link>
               <a className="cta-phone" href={business.phoneHref}>Prefer to call? <strong>{business.phone}</strong></a>
             </div>
             <MapPinned className="cta-watermark" size={188} aria-hidden="true" />

@@ -121,7 +121,7 @@ export function YatraDetailPage({
               <h2>{category.title}</h2>
               <p>{category.description}</p>
             </div>
-            <Link className="button button-saffron" href="/contact">
+            <Link className="button button-saffron" href="/contact#enquiry-form">
               Ask about this package <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>

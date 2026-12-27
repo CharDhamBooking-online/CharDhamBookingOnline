@@ -102,7 +102,7 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <Link className="button button-small nav-cta" href="/contact" onClick={closeMenus}>
+          <Link className="button button-small nav-cta" href="/contact#enquiry-form" onClick={closeMenus}>
             Plan your yatra <span aria-hidden="true">↗</span>
           </Link>
         </nav>

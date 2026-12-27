@@ -72,7 +72,7 @@ export function HomeHeroCarousel() {
         <h1>{currentSlide.title}<br /><em>{currentSlide.emphasizedTitle}</em></h1>
         <p>{currentSlide.description}</p>
         <div className="hero-actions">
-          <Link className="button button-saffron" href="/contact">Plan your yatra <ArrowUpRight size={17} /></Link>
+          <Link className="button button-saffron" href="/contact#enquiry-form">Plan your yatra <ArrowUpRight size={17} /></Link>
           <Link className="button button-ghost" href="/dhams">Explore the four dhams <ArrowRight size={17} /></Link>
         </div>
         <a className="hero-scroll" href="#journey-options"><ArrowDown size={14} /> SCROLL TO EXPLORE</a>

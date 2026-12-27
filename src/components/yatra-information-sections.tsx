@@ -146,7 +146,7 @@ export function YatraPriceSection({ title = "Chardham Yatra Starting Price 2027"
             downloadable price list will be added after rates are confirmed.
           </p>
         </div>
-        <Link className="button button-light" href="/contact">
+        <Link className="button button-light" href="/contact#enquiry-form">
           Contact for latest rates <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
       </div>
@@ -202,7 +202,7 @@ export function YatraContactSection() {
           <h2>Need help choosing your yatra?</h2>
           <p>Contact our team to discuss your preferred dham combination and travel mode.</p>
         </div>
-        <Link className="button" href="/contact">
+        <Link className="button" href="/contact#enquiry-form">
           Plan your yatra <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
       </div>

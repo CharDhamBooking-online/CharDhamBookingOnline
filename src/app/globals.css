@@ -330,6 +330,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .content-main h2:first-child { margin-top: 0; }
 .content-main p, .content-main li { color: var(--muted); font-size: 13px; line-height: 1.9; }
 .content-main ul { padding-left: 20px; }
+.content-section-image { display: block; width: 150px; max-width: 100%; height: auto; margin-bottom: 14px; }
+.content-section-links { display: grid; justify-items: start; gap: 8px; margin-top: 12px; }
+.content-section-links a { color: var(--navy); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
 .content-aside { padding: 26px; background: #f1f1ec; }
 .content-aside h2 { margin: 0 0 10px; color: var(--navy); font-family: Georgia, serif; font-size: 22px; font-weight: 400; }
 .content-aside p { color: var(--muted); font-size: 12px; line-height: 1.75; }
@@ -354,7 +357,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .contact-details > a:not(.button) small { color: #78858a; font-size: 10px; }
 .contact-details > a:not(.button) strong { font-size: 12px; line-height: 1.7; }
 .contact-whatsapp { margin-top: 9px; }
-.contact-form-panel { padding: 27px; background: #f2f1ec; }
+.contact-form-panel { padding: 27px; background: #f2f1ec; scroll-margin-top: 20px; }
 .contact-form-panel h2 { margin-top: 0; font-size: 27px; }
 .enquiry-form { display: grid; gap: 16px; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
