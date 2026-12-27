@@ -157,19 +157,14 @@ export const homeHeroSlides = [
     photoCredit: dhams[2].photoCredit,
   },
   {
-    kicker: "CHOPTA · UTTARAKHAND",
-    title: "Find your quiet",
-    emphasizedTitle: "in the high Himalaya.",
+    kicker: "BADRINATH · CHAMOLI",
+    title: "Follow the sacred path",
+    emphasizedTitle: "to Badrinath.",
     description:
-      "Take in the mountain scenery around Chopta and Tungnath, and plan your journey with care.",
-    image: "/images/home-carousel/chopta-tungnath.jpg",
-    imageAlt: "Tungnath Temple surrounded by the Himalayan landscape",
-    photoCredit: {
-      author: "The Vacation Holidays",
-      sourceUrl: "https://thevacationholidays.com/",
-      license: null,
-      licenseUrl: null,
-    },
+      "Explore the mountain setting of one of Uttarakhand’s four sacred shrines with a thoughtful travel plan.",
+    image: dhams[3].image,
+    imageAlt: "Badrinath Temple illuminated against the night sky",
+    photoCredit: dhams[3].photoCredit,
   },
   {
     kicker: "MUSSOORIE · UTTARAKHAND",
@@ -177,13 +172,13 @@ export const homeHeroSlides = [
     emphasizedTitle: "set a gentler pace.",
     description:
       "Explore Uttarakhand’s mountain towns and landscapes, with a journey shaped around what matters to you.",
-    image: "/images/home-carousel/mussoorie.png",
-    imageAlt: "Mussoorie hillside town surrounded by green Himalayan foothills",
+    image: "/images/home-carousel/mussoorie.jpg",
+    imageAlt: "Pine trees overlooking the Himalayan ranges from Mussoorie",
     photoCredit: {
-      author: "The Vacation Holidays",
-      sourceUrl: "https://thevacationholidays.com/",
-      license: null,
-      licenseUrl: null,
+      author: "आर्या जोशी",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Mussoorie_Hill_Station.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     },
   },
   {

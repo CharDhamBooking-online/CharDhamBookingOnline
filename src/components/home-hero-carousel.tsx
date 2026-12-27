@@ -17,7 +17,6 @@ import { homeHeroSlides } from "@/lib/site";
 export function HomeHeroCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(true);
   const currentSlide = homeHeroSlides[activeSlide];
 
@@ -31,27 +30,21 @@ export function HomeHeroCarousel() {
   }, []);
 
   useEffect(() => {
-    if (isPaused || isHovered || prefersReducedMotion) return;
+    if (isPaused || prefersReducedMotion) return;
 
     const timer = window.setInterval(() => {
       setActiveSlide((current) => (current + 1) % homeHeroSlides.length);
-    }, 6000);
+    }, 5000);
 
     return () => window.clearInterval(timer);
-  }, [isHovered, isPaused, prefersReducedMotion]);
+  }, [activeSlide, isPaused, prefersReducedMotion]);
 
   function selectSlide(index: number) {
     setActiveSlide((index + homeHeroSlides.length) % homeHeroSlides.length);
   }
 
   return (
-    <section
-      className="home-hero"
-      aria-label="Featured Uttarakhand journeys"
-      onFocusCapture={() => setIsPaused(true)}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
+    <section className="home-hero" aria-label="Featured Uttarakhand journeys">
       <div className="hero-slides">
         {homeHeroSlides.map((slide, index) => (
           <div
@@ -64,7 +57,9 @@ export function HomeHeroCarousel() {
               alt={slide.imageAlt}
               fill
               sizes="100vw"
-              preload={index === 0}
+              quality={90}
+              loading={index === activeSlide ? "eager" : "lazy"}
+              fetchPriority={index === activeSlide ? "high" : "auto"}
               className="hero-slide-image"
             />
           </div>
