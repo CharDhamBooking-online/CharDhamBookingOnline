@@ -65,16 +65,25 @@ export function SiteHeader() {
               className={`nav-dropdown${openDropdown === item.href ? " is-expanded" : ""}`}
               key={item.href}
             >
-              <button
-                type="button"
-                className="nav-dropdown-trigger"
-                aria-expanded={openDropdown === item.href}
-                aria-controls={`${item.href.slice(1)}-submenu`}
-                onClick={() => setOpenDropdown((open) => open === item.href ? null : item.href)}
-              >
-                {item.label}
-                <ChevronDown size={14} aria-hidden="true" />
-              </button>
+              <div className="nav-dropdown-row">
+                <Link
+                  className="nav-dropdown-link"
+                  href={item.href}
+                  onClick={closeMenus}
+                >
+                  {item.label}
+                </Link>
+                <button
+                  type="button"
+                  className="nav-dropdown-toggle"
+                  aria-label={`Show ${item.label} packages`}
+                  aria-expanded={openDropdown === item.href}
+                  aria-controls={`${item.href.slice(1)}-submenu`}
+                  onClick={() => setOpenDropdown((open) => open === item.href ? null : item.href)}
+                >
+                  <ChevronDown size={14} aria-hidden="true" />
+                </button>
+              </div>
               <div className="nav-dropdown-menu" id={`${item.href.slice(1)}-submenu`}>
                 {item.options.map((option) => (
                   <Link
