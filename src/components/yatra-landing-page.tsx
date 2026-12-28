@@ -20,13 +20,34 @@ import {
 
 export function YatraLandingPage({ mode }: { mode: YatraMode }) {
   const isRoad = mode === "road";
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: isRoad ? "Chardham Yatra by Road packages" : "Chardham Yatra by Air packages",
+    itemListElement: yatraCategories.map((category, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: category.title,
+      url: `https://chardhambookingonline.com${getYatraPath(mode, category.id)}`,
+    })),
+  };
 
   return (
     <>
       <SiteHeader />
       <main className="yatra-page">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         <YatraBanner
-          title={isRoad ? "Chardham Yatra" : "Chardham Yatra by Air"}
+          title={
+            isRoad
+              ? "Chardham Yatra Packages from Haridwar & Delhi"
+              : "Chardham Yatra Packages by Helicopter"
+          }
           modeLabel={isRoad ? "Road journeys" : "Helicopter enquiries"}
         />
 
@@ -42,10 +63,9 @@ export function YatraLandingPage({ mode }: { mode: YatraMode }) {
                   : "Chardham Yatra Packages by Helicopter"}
               </h2>
               <p>
-                Explore Yamunotri, Gangotri, Kedarnath and Badrinath in
-                Uttarakhand. Choose a yatra below to see its dham combination
-                and send an enquiry. Transport, accommodation and other
-                arrangements are subject to confirmation for your dates.
+                {isRoad
+                  ? "Explore the divine temples of Uttarakhand with our Chardham Yatra 2027 packages. Choose from customized pilgrimage tours with comfortable accommodation, transportation and guided assistance."
+                  : "Explore the divine temples of Uttarakhand with our Chardham Yatra 2027 helicopter travel options. Choose a dham combination and contact us to confirm the operator, itinerary and arrangements."}
               </p>
             </div>
 
@@ -82,6 +102,39 @@ export function YatraLandingPage({ mode }: { mode: YatraMode }) {
           </div>
         </section>
 
+        {isRoad && (
+          <section className="badrinath-feature section-pad">
+            <div className="shell badrinath-feature-card">
+              <div className="yatra-image badrinath-feature-image">
+                <Image
+                  src="/images/dhams/badrinath.jpg"
+                  alt="Badrinath Temple in Uttarakhand"
+                  fill
+                  sizes="(max-width: 820px) 100vw, 45vw"
+                />
+              </div>
+              <div className="badrinath-feature-copy">
+                <span className="eyebrow">Official road package · 2027</span>
+                <h2>Badrinath Dham Yatra from Delhi</h2>
+                <p>
+                  A single-dham 04 Nights / 05 Days itinerary from Delhi. This is
+                  a Badrinath Dham package, not a complete Chardham Yatra.
+                </p>
+                <p className="badrinath-feature-rate">
+                  Per-person rates by group size, vehicle and hotel category
+                </p>
+                <Link
+                  className="button button-saffron"
+                  href="/chardham-by-road/ek-dham-yatra#package-badrinath-delhi-04n05d"
+                >
+                  View Badrinath rates &amp; itinerary
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </section>
+        )}
+
         <section className="yatra-packages-section section-pad">
           <div className="shell">
             <div className="yatra-section-heading">
@@ -99,9 +152,9 @@ export function YatraLandingPage({ mode }: { mode: YatraMode }) {
                   .filter((dham): dham is (typeof dhams)[number] => Boolean(dham));
 
                 return (
-                  <Link
+                  <article
                     className="yatra-package-card"
-                    href={getYatraPath(mode, category.id)}
+                    id={`package-${category.id}`}
                     key={category.id}
                   >
                     <div className={`package-photo-grid photo-count-${packageDhams.length}`}>
@@ -130,12 +183,15 @@ export function YatraLandingPage({ mode }: { mode: YatraMode }) {
                       </ul>
                       <div className="package-card-footer">
                         <span>{category.priceLabel}</span>
-                        <span className="package-card-link">
+                        <Link
+                          className="package-card-link"
+                          href={getYatraPath(mode, category.id)}
+                        >
                           View package <ArrowUpRight size={15} aria-hidden="true" />
-                        </span>
+                        </Link>
                       </div>
                     </div>
-                  </Link>
+                  </article>
                 );
               })}
             </div>
@@ -144,7 +200,7 @@ export function YatraLandingPage({ mode }: { mode: YatraMode }) {
 
         <YatraDatesSection />
         <YatraTransportSection mode={mode} />
-        <YatraPriceSection />
+        <YatraPriceSection mode={mode} />
         <YatraAccommodationSection />
         <YatraContactSection />
       </main>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { YatraDetailPage } from "@/components/yatra-detail-page";
 import { getYatraCategory, yatraCategories } from "@/lib/site";
+import { officialRoadPackages } from "@/lib/yatra-packages";
 
 type RoadPackagePageProps = {
   params: Promise<{ category: string }>;
@@ -17,11 +18,21 @@ export async function generateMetadata({
 }: RoadPackagePageProps): Promise<Metadata> {
   const { category: categoryId } = await params;
   const category = getYatraCategory(categoryId);
+  const packageOptions = officialRoadPackages.filter(
+    (pack) => pack.categoryId === categoryId,
+  );
 
   return {
-    title: `${category?.title ?? "Yatra"} by Road`,
+    title:
+      categoryId === "ek-dham-yatra"
+        ? "Badrinath Dham Yatra 2027 & Kedarnath Packages"
+        : `${category?.title ?? "Yatra"} 2027 by Road`,
     description: category
-      ? `${category.description} Enquire about road travel planning from Haridwar or Delhi.`
+      ? `${category.description} ${
+          packageOptions.some((pack) => pack.id === "badrinath-delhi-04n05d")
+            ? "Explore the Badrinath Dham Yatra 04 Nights / 05 Days package from Delhi and official per-person rates."
+            : "Enquire about road travel planning from Haridwar or Delhi."
+        }`
       : "Chardham Yatra road travel package information.",
   };
 }

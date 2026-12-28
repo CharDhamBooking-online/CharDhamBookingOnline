@@ -225,8 +225,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .photo-attribution { position: absolute; z-index: 2; right: max(21px, calc((100% - 1180px)/2)); bottom: 12px; color: rgba(255,255,255,.88); font-size: 9px; }
 .page-hero h1 { max-width: 760px; margin: 17px 0 12px; font-family: Georgia, serif; font-size: clamp(42px, 5.5vw, 65px); font-weight: 400; line-height: 1.1; }
 .page-hero p { max-width: 650px; margin: 0; color: #e0e7e5; font-size: 14px; line-height: 1.8; }
-.yatra-page { --yatra-red: #ef292f; color: #303030; background: #fff; }
-.yatra-page .eyebrow { color: var(--yatra-red); letter-spacing: .1em; }
+.yatra-page { --yatra-accent: var(--saffron); color: #303030; background: #fff; }
+.yatra-page .eyebrow { color: var(--yatra-accent); letter-spacing: .1em; }
 .yatra-banner { position: relative; height: 235px; margin-top: 8px; overflow: hidden; border-radius: 28px; background: #243947; }
 .yatra-banner-photos { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .yatra-banner-count-3 .yatra-banner-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -242,9 +242,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .yatra-packages-section, .yatra-dates-section { background: #f7f7f7; }
 .yatra-intro-copy { max-width: 980px; margin: 0 auto 38px; text-align: center; }
 .yatra-intro-copy > .eyebrow { font-size: 11px; }
-.yatra-intro-copy h2, .yatra-section-heading h2 { margin: 12px 0 14px; color: var(--yatra-red); font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.25; }
+.yatra-intro-copy h2, .yatra-section-heading h2 { margin: 12px 0 14px; color: var(--navy); font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.25; }
 .yatra-intro-copy > p, .yatra-section-heading > p { max-width: 920px; margin: 0 auto; color: #444; font-size: 15px; line-height: 1.8; }
 .dham-card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.badrinath-feature { background: #fff; }
+.badrinath-feature-card { display: grid; grid-template-columns: 1fr 1.1fr; overflow: hidden; border: 1px solid #e6e8e5; border-radius: 14px; background: #fff; box-shadow: 0 8px 26px rgba(16,44,67,.08); }
+.badrinath-feature-image { min-height: 340px; }
+.badrinath-feature-copy { display: grid; align-content: center; justify-items: start; gap: 11px; padding: 34px clamp(22px, 4vw, 54px); }
+.badrinath-feature-copy h2 { margin: 0; color: var(--navy); font-family: Georgia, serif; font-size: clamp(26px, 3vw, 36px); font-weight: 500; line-height: 1.2; }
+.badrinath-feature-copy p { margin: 0; color: #53605f; font-size: 13px; line-height: 1.75; }
+.badrinath-feature-copy .badrinath-feature-rate { color: #8d632f; font-size: 11px; font-weight: 700; }
+.stay-directory-link { display: inline-block; margin-top: 12px; color: var(--navy); font-size: 11px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .dham-card { min-width: 0; overflow: hidden; border: 1px solid #e9e9e9; border-radius: 12px; background: #fff; box-shadow: 0 5px 18px rgba(0,0,0,.06); }
 .yatra-image { position: relative; overflow: hidden; background: #e8ebea; }
 .yatra-image > img { object-fit: cover; transition: transform .35s ease; }
@@ -255,7 +263,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .dham-card-copy h3, .yatra-package-copy h3, .transport-card-copy h3, .stay-card-copy h3 { margin: 8px 0; color: #292929; font-size: 20px; font-weight: 700; }
 .dham-card-copy p, .yatra-package-copy > p, .transport-card-copy p, .stay-card-copy p { margin: 0; color: #555; font-size: 12px; line-height: 1.7; }
 .photo-credit { display: block; margin-top: 11px; color: #767676; font-size: 9px; line-height: 1.5; }
-.photo-credit:hover { color: var(--yatra-red); }
+.photo-credit:hover { color: var(--yatra-accent); }
 .yatra-section-heading { max-width: 880px; margin: 0 auto 34px; text-align: center; }
 .yatra-section-heading h2 { margin-bottom: 10px; }
 .yatra-section-heading > p { font-size: 14px; }
@@ -271,59 +279,114 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .yatra-package-copy h3 { margin-top: 7px; font-size: 20px; }
 .package-dham-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 15px; padding: 0; list-style: none; }
 .package-dham-list li { padding: 5px 8px; border-radius: 20px; color: #4c4c4c; background: #f2f2f2; font-size: 9px; }
-.package-dham-list .package-choice { color: #a41a20; background: #fff0f0; }
+.package-dham-list .package-choice { color: #805021; background: #f8eddd; }
 .package-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid #eee; color: #5d5d5d; font-size: 10px; font-weight: 700; }
-.package-card-link { display: inline-flex; align-items: center; gap: 4px; color: var(--yatra-red); white-space: nowrap; }
+.package-card-link { display: inline-flex; align-items: center; gap: 4px; color: var(--navy); white-space: nowrap; }
 .yatra-dates-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .yatra-date-card { padding: 18px; border: 1px solid #e8e8e8; border-radius: 10px; background: #fff; }
 .yatra-date-card h3 { margin: 0 0 14px; color: #292929; font-size: 18px; font-weight: 700; }
 .yatra-date-card p { display: flex; align-items: flex-start; gap: 9px; margin: 0; padding-top: 12px; border-top: 1px solid #eee; color: #555; font-size: 11px; line-height: 1.6; }
 .yatra-date-card p + p { margin-top: 10px; }
-.yatra-date-card p svg { flex: 0 0 auto; margin-top: 1px; color: var(--yatra-red); }
+.yatra-date-card p svg { flex: 0 0 auto; margin-top: 1px; color: var(--yatra-accent); }
 .yatra-date-card p span { display: grid; gap: 3px; }
 .yatra-date-card strong { color: #333; font-size: 10px; }
 .transport-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .transport-card { min-width: 0; overflow: hidden; border: 1px solid #e6e6e6; border-radius: 12px; background: #fff; box-shadow: 0 5px 18px rgba(0,0,0,.06); }
 .transport-card-image { height: 220px; }
 .transport-card-image > img { object-position: center; }
-.transport-icon { position: absolute; right: 12px; bottom: 12px; display: grid; width: 40px; height: 40px; place-items: center; border-radius: 50%; color: var(--yatra-red); background: #fff; }
+.transport-icon { position: absolute; right: 12px; bottom: 12px; display: grid; width: 40px; height: 40px; place-items: center; border-radius: 50%; color: var(--navy); background: #fff; }
 .transport-card-copy { padding: 17px 18px 20px; }
 .transport-card-copy h3 { font-size: 18px; }
 .helicopter-only { grid-template-columns: minmax(0, 560px); justify-content: center; }
 .yatra-photo-credit { margin: 18px 0 0; color: #6f6f6f; font-size: 10px; text-align: center; }
-.yatra-photo-credit a { color: var(--yatra-red); text-decoration: underline; }
+.yatra-photo-credit a { color: var(--navy); text-decoration: underline; }
 .yatra-price-section { color: #303030; background: #f8f8f8; }
 .yatra-price-panel { display: flex; align-items: center; justify-content: space-between; gap: 38px; padding: 32px; border: 1px solid #eee; border-radius: 12px; background: #fff; box-shadow: 0 5px 18px rgba(0,0,0,.05); }
 .yatra-price-panel > div { max-width: 720px; }
-.yatra-price-panel h2 { margin: 10px 0; color: var(--yatra-red); font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.25; }
+.yatra-price-panel h2 { margin: 10px 0; color: var(--navy); font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.25; }
 .yatra-price-panel p { margin: 0; color: #555; font-size: 13px; line-height: 1.75; }
-.yatra-page .eyebrow-light { color: var(--yatra-red); }
-.yatra-page .button-light { flex: 0 0 auto; color: #fff; background: var(--yatra-red); }
-.yatra-page .button-light:hover, .yatra-page .button-saffron:hover { background: #ca1e24; }
+.yatra-page .eyebrow-light { color: #a56c36; }
+.yatra-page .button-light { flex: 0 0 auto; color: #fff; background: var(--saffron); }
+.yatra-page .button-light:hover, .yatra-page .button-saffron:hover { background: #bd7937; }
 .stay-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .stay-card { display: grid; grid-template-columns: .85fr 1.15fr; overflow: hidden; border: 1px solid #e7e7e7; border-radius: 12px; background: #fff; }
 .stay-placeholder { display: grid; min-height: 190px; align-content: center; justify-items: center; gap: 12px; color: #858585; background: #f2f3f3; }
-.stay-placeholder svg { color: #b44b4f; }
+.stay-placeholder svg { color: var(--saffron); }
 .stay-placeholder span { font-size: 10px; font-weight: 700; }
 .stay-card-copy { position: relative; padding: 24px 22px; }
-.stay-status { display: block; color: var(--yatra-red); font-size: 9px; font-weight: 700; letter-spacing: .04em; }
+.stay-status { display: block; color: #a56c36; font-size: 9px; font-weight: 700; letter-spacing: .04em; }
 .stay-card-copy h3 { margin-top: 7px; }
 .yatra-footnote { margin: 18px 0 0; color: #6e6e6e; font-size: 10px; line-height: 1.7; text-align: center; }
 .yatra-contact-section { padding-block: 46px; background: #f7f7f7; }
 .yatra-contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .yatra-contact-inner h2 { margin: 8px 0 6px; color: #303030; font-size: 26px; font-weight: 800; }
 .yatra-contact-inner p { margin: 0; color: #555; font-size: 12px; line-height: 1.7; }
-.yatra-page .yatra-contact-inner .button { color: #fff; background: var(--yatra-red); }
+.yatra-page .yatra-contact-inner .button { color: #fff; background: var(--saffron); }
 .yatra-back-link { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 22px; color: #555; font-size: 12px; font-weight: 700; }
-.yatra-back-link:hover { color: var(--yatra-red); }
-.yatra-choice-note { max-width: 760px; margin: -12px auto 28px; padding: 12px 16px; border-left: 3px solid var(--yatra-red); color: #4b4b4b; background: #fff3f3; font-size: 12px; line-height: 1.7; }
+.yatra-back-link:hover { color: var(--saffron); }
+.yatra-choice-note { max-width: 760px; margin: -12px auto 28px; padding: 12px 16px; border-left: 3px solid var(--saffron); color: #4b4b4b; background: #fbf5eb; font-size: 12px; line-height: 1.7; }
 .yatra-option-label { position: absolute; top: 12px; left: 12px; padding: 7px 10px; border-radius: 18px; color: #fff; background: rgba(0,0,0,.68); font-size: 10px; font-weight: 700; }
 .yatra-route-summary { padding-block: 38px; background: #f8f8f8; }
 .yatra-route-summary-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.yatra-route-summary h2 { margin: 8px 0; color: #303030; font-size: 23px; font-weight: 800; }
+.yatra-route-summary h2 { margin: 8px 0; color: var(--navy); font-size: 23px; font-weight: 800; }
 .yatra-route-summary p { margin: 0; color: #555; font-size: 12px; line-height: 1.7; }
 .yatra-selected-dhams { margin-top: 24px; }
-.yatra-page .button-saffron { background: var(--yatra-red); }
+.yatra-page .button-saffron { background: var(--saffron); }
+.official-packages-section, .official-hotels-section { background: #f7f7f7; }
+.official-package-list { display: grid; gap: 24px; }
+.official-package-card, .official-hotel-card { min-width: 0; padding: 24px; border: 1px solid #e6e8e5; border-radius: 14px; background: #fff; box-shadow: 0 5px 18px rgba(0,0,0,.045); }
+.official-package-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid #eceeea; }
+.official-package-heading .eyebrow { font-size: 10px; }
+.official-package-heading h3 { margin: 8px 0; color: var(--navy); font-size: 23px; }
+.official-package-heading p, .official-package-source, .official-hotel-footnote { margin: 0; color: #68716f; font-size: 11px; line-height: 1.7; }
+.official-package-source { padding-top: 16px; }
+.source-notice { margin: 18px 0; padding: 13px 15px; border-left: 3px solid var(--saffron); color: #59472c; background: #fcf6eb; font-size: 12px; line-height: 1.7; }
+.official-rate-calculator { padding-top: 20px; }
+.rate-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 620px; }
+.rate-controls label { display: grid; gap: 7px; color: #4a5353; font-size: 11px; font-weight: 700; }
+.rate-controls select { min-height: 44px; padding: 0 12px; border: 1px solid #dfe3df; border-radius: 6px; color: var(--navy); background: white; font: inherit; }
+.rate-match-list { display: grid; gap: 10px; margin-top: 16px; }
+.rate-match-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px; border: 1px solid #e9ece8; border-radius: 9px; background: #fbfcfa; }
+.rate-match-card .eyebrow { font-size: 9px; }
+.rate-match-card h4 { margin: 5px 0; color: var(--navy); font-size: 16px; }
+.rate-per-person { margin: 0; color: #233e4e; font-size: 20px; font-weight: 800; }
+.rate-per-person span { color: #707977; font-size: 11px; font-weight: 500; }
+.rate-total, .rate-contact { margin: 5px 0 0; color: #65706d; font-size: 11px; }
+.rate-contact { color: #8b5a21; font-weight: 800; }
+.rate-match-card .button { flex: 0 0 auto; padding: 11px 15px; font-size: 10px; }
+.rate-disclaimer { margin: 14px 0 0; color: #6a7371; font-size: 10px; line-height: 1.7; }
+.full-rate-list, .package-terms { margin-top: 18px; border-top: 1px solid #eceeea; }
+.full-rate-list summary, .package-terms summary { min-height: 48px; padding: 15px 3px; color: var(--navy); font-size: 12px; font-weight: 700; cursor: pointer; }
+.rate-table-scroll { overflow-x: auto; overscroll-behavior-inline: contain; }
+.rate-table-scroll table { width: 100%; min-width: 740px; border-collapse: collapse; font-size: 11px; }
+.rate-table-scroll th, .rate-table-scroll td { padding: 10px 12px; border-bottom: 1px solid #e9ece8; text-align: left; white-space: nowrap; }
+.rate-table-scroll thead { color: white; background: var(--navy); }
+.rate-table-scroll tbody th { color: var(--navy); }
+.full-rate-list > p { color: #68716f; font-size: 10px; line-height: 1.6; }
+.official-package-details { display: grid; gap: 25px; margin-top: 28px; padding-top: 23px; border-top: 1px solid #eceeea; }
+.official-package-details h4 { margin: 0 0 16px; color: var(--navy); font-size: 18px; }
+.itinerary-timeline { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.itinerary-timeline li { position: relative; display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 18px; padding: 0 0 22px; }
+.itinerary-timeline li::before { position: absolute; top: 26px; bottom: 0; left: 35px; width: 1px; background: #e2d4b8; content: ""; }
+.itinerary-timeline li:last-child::before { display: none; }
+.itinerary-day { position: relative; z-index: 1; display: grid; width: 72px; min-height: 28px; place-items: center; border-radius: 20px; color: #fff; background: var(--navy); font-size: 10px; font-weight: 700; }
+.itinerary-timeline h5 { margin: 3px 0 5px; color: #263d4c; font-size: 14px; }
+.itinerary-timeline p, .package-terms p { margin: 0 0 6px; color: #5a6462; font-size: 11px; line-height: 1.75; }
+.itinerary-timeline .itinerary-distance, .itinerary-timeline .itinerary-overnight { color: #86612b; font-weight: 700; }
+.package-terms-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.package-terms-grid ul, .package-terms ol { margin: 0; padding-left: 20px; }
+.package-terms-grid li, .package-terms li { padding: 0 0 8px 3px; color: #58615f; font-size: 11px; line-height: 1.7; }
+.payment-policy { padding: 17px; border: 1px solid #eadfc9; border-radius: 8px; background: #fcf8f0; }
+.payment-policy h4 { margin-bottom: 8px; }
+.payment-policy p { margin: 0; color: #5a5142; font-size: 12px; line-height: 1.7; }
+.package-terms h5 { margin: 18px 0 8px; color: var(--navy); font-size: 13px; }
+.official-package-empty { max-width: 780px; margin: 0 auto; padding: 20px; border: 1px solid #e7e8e5; border-radius: 8px; color: #5e6765; background: #fff; font-size: 13px; line-height: 1.7; text-align: center; }
+.official-hotels-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.official-hotel-card h2 { margin: 0 0 13px; color: var(--navy); font-family: Georgia, serif; font-size: 22px; font-weight: 500; }
+.official-hotel-category { padding: 10px 0; border-top: 1px solid #eceeea; }
+.official-hotel-category h3 { margin: 0 0 5px; color: #9c6a2f; font-size: 11px; }
+.official-hotel-category p { margin: 0; color: #53605f; font-size: 12px; line-height: 1.7; }
+.official-hotel-footnote { margin-top: 18px; }
 .content-section { padding-block: 72px 100px; }
 .content-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 70px; align-items: start; }
 .content-main h2 { margin: 30px 0 12px; color: var(--navy); font-family: Georgia, serif; font-size: 29px; font-weight: 400; }
@@ -456,6 +519,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .admin-table td > strong { margin-bottom: 5px; color: var(--navy); font-size: 11px; }
 .admin-table td > small { margin-top: 4px; color: #6d7b80; font-size: 10px; }
 .admin-table td > small a:hover { color: var(--blue); text-decoration: underline; }
+.admin-email-statuses > small { margin-top: 7px !important; }
+.admin-email-statuses .status-pill { margin-left: 3px; }
+.admin-enquiry-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin: 0; }
+.admin-enquiry-details > div { padding: 13px 0; border-bottom: 1px solid #edf0ed; }
+.admin-enquiry-details dt { margin-bottom: 6px; color: #6d7b80; font-size: 10px; font-weight: 700; }
+.admin-enquiry-details dd { margin: 0; color: #243b4d; font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; }
+.admin-enquiry-details dd + dd { margin-top: 5px; }
+.admin-enquiry-details a { color: var(--blue); }
+.admin-enquiry-email-details { grid-template-columns: 1fr 1fr; }
 .admin-inline-form { display: flex; gap: 5px; }
 .admin-inline-form select { min-width: 92px; padding: 6px 5px; border: 1px solid #dfe3e0; color: #41525a; background: #fff; font-size: 10px; }
 .admin-inline-form button { padding: 6px 8px; border: 0; color: #fff; background: var(--navy); font-size: 10px; cursor: pointer; }
@@ -463,6 +535,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .status-new, .status-pending { color: #80611a; background: #f7f0d9; }
 .status-confirmed, .status-converted, .status-completed { color: #2e6943; background: #e3f0e5; }
 .status-cancelled, .status-closed { color: #873e34; background: #f8e7e2; }
+.status-failed { color: #873e34; background: #f8e7e2; }
+.status-sent { color: #2e6943; background: #e3f0e5; }
 .admin-edit-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .admin-edit-form textarea { min-height: 84px; resize: vertical; }
 .admin-field-wide { grid-column: 1 / -1; }
@@ -531,6 +605,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .content-grid { grid-template-columns: 1fr; gap: 35px; }
   .contact-page-layout { grid-template-columns: 1fr; gap: 35px; }
   .dham-card-grid, .yatra-dates-grid, .yatra-package-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .badrinath-feature-card { grid-template-columns: 1fr 1fr; }
+  .badrinath-feature-image { min-height: 280px; }
+  .official-hotels-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .transport-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stay-card-grid { grid-template-columns: 1fr; }
   .yatra-contact-inner { align-items: flex-start; flex-wrap: wrap; }
@@ -542,6 +619,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .admin-sidebar > form { position: absolute; top: 10px; right: 12px; margin: 0; }
   .admin-sidebar > form button { padding: 8px; font-size: 0; }
   .admin-main { padding-inline: 20px; }
+  .admin-enquiry-details { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   .shell { width: calc(100% - 38px); }
@@ -621,6 +699,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .yatra-intro-copy > p, .yatra-section-heading > p { font-size: 13px; }
   .yatra-section-heading { margin-bottom: 25px; }
   .dham-card-grid, .yatra-package-grid, .yatra-dates-grid, .transport-card-grid { grid-template-columns: 1fr; }
+  .badrinath-feature-card { grid-template-columns: 1fr; }
+  .badrinath-feature-image { min-height: 220px; }
+  .official-hotels-grid, .package-terms-grid, .rate-controls { grid-template-columns: 1fr; }
+  .official-package-card, .official-hotel-card { padding: 18px; }
+  .official-package-heading, .rate-match-card { align-items: flex-start; flex-direction: column; }
+  .rate-match-card .button { width: 100%; justify-content: center; }
+  .itinerary-timeline li { grid-template-columns: 74px minmax(0, 1fr); gap: 12px; }
+  .itinerary-timeline li::before { left: 30px; }
+  .itinerary-day { width: 62px; font-size: 9px; }
   .dham-card-image { height: 220px; }
   .package-photo-grid { height: 185px; }
   .transport-card-image { height: 230px; }

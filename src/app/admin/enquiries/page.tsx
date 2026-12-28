@@ -22,7 +22,7 @@ export default async function AdminEnquiriesPage({
   const search = (params.q ?? "").replace(/[^a-zA-Z0-9 @+_-]/g, "").slice(0, 60);
   let query = supabase
     .from("enquiries")
-    .select("id, reference, full_name, mobile, email, travel_option, package_name, preferred_date, adults, children, pickup_location, status, created_at", { count: "exact" })
+    .select("id, reference, full_name, mobile, email, travel_option, package_name, package_details, preferred_date, adults, children, pickup_location, status, created_at, customer_email_status, owner_email_status", { count: "exact" })
     .order("created_at", { ascending: false });
   if (status) query = query.eq("status", status);
   if (search) query = query.or(`reference.ilike.%${search}%,full_name.ilike.%${search}%,mobile.ilike.%${search}%`);
@@ -58,13 +58,18 @@ export default async function AdminEnquiriesPage({
         {enquiries.length === 0 ? <p className="admin-empty">No enquiries match these filters.</p> : (
           <div className="admin-table-scroll">
             <table className="admin-table">
-              <thead><tr><th>Reference / traveller</th><th>Trip details</th><th>Received</th><th>Status</th><th>Update</th></tr></thead>
+              <thead><tr><th>Reference / traveller</th><th>Trip details</th><th>Received</th><th>Email notifications</th><th>Status</th><th>Update</th></tr></thead>
               <tbody>
                 {enquiries.map((item) => (
                   <tr key={item.id}>
                     <td><strong>{item.reference}</strong><small>{item.full_name}</small><small><a href={`tel:${item.mobile}`}>{item.mobile}</a></small><small><a href={`mailto:${item.email}`}>{item.email}</a></small></td>
-                    <td>{item.travel_option === "air" ? "Air / helicopter" : "Road"}<small>Explore: {item.package_name ?? "Not specified"}</small><small>{item.adults} adult(s) · {item.children} child(ren)</small><small>Travel date: {item.preferred_date}</small><small>Pickup: {item.pickup_location}</small></td>
+                    <td>{item.travel_option === "air" ? "Air / helicopter" : "Road"}<small>Explore: {item.package_name ?? "Not specified"}</small>{item.package_details && <small>Quote: {item.package_details}</small>}<small>{item.adults} adult(s) · {item.children} child(ren)</small><small>Travel date: {item.preferred_date}</small><small>Pickup: {item.pickup_location}</small></td>
                     <td>{new Date(item.created_at).toLocaleDateString("en-IN")}</td>
+                    <td className="admin-email-statuses">
+                      <small>Customer: <span className={`status-pill status-${item.customer_email_status}`}>{item.customer_email_status === "sent" ? "Accepted by Resend" : item.customer_email_status}</span></small>
+                      <small>Owner: <span className={`status-pill status-${item.owner_email_status}`}>{item.owner_email_status === "sent" ? "Accepted by Resend" : item.owner_email_status}</span></small>
+                      <small><Link href={`/admin/enquiries/${item.id}`}>View full enquiry</Link></small>
+                    </td>
                     <td><span className={`status-pill status-${item.status}`}>{item.status}</span></td>
                     <td>
                       {bookingByEnquiry.has(item.id) && <Link className="admin-related-booking" href={`/admin/bookings?q=${bookingByEnquiry.get(item.id)?.reference}`}>Booking: {bookingByEnquiry.get(item.id)?.reference}</Link>}

@@ -25,7 +25,7 @@ export const yatraCategories = [
     description:
       "Explore all four shrines: Yamunotri, Gangotri, Kedarnath and Badrinath.",
     dhamSlugs: ["yamunotri", "gangotri", "kedarnath", "badrinath"],
-    priceLabel: "Price Coming Soon",
+    priceLabel: "Official rates by departure",
   },
   {
     id: yatraCategoryIds[1],
@@ -34,7 +34,7 @@ export const yatraCategories = [
     description:
       "A three-dham route through Gangotri, Kedarnath and Badrinath.",
     dhamSlugs: ["gangotri", "kedarnath", "badrinath"],
-    priceLabel: "Contact for Price",
+    priceLabel: "Contact for Quote",
   },
   {
     id: yatraCategoryIds[2],
@@ -43,7 +43,7 @@ export const yatraCategories = [
     description:
       "Plan a pilgrimage to Kedarnath and Badrinath.",
     dhamSlugs: ["kedarnath", "badrinath"],
-    priceLabel: "Contact for Price",
+    priceLabel: "Official rates by departure",
   },
   {
     id: yatraCategoryIds[3],
@@ -52,7 +52,7 @@ export const yatraCategories = [
     description:
       "Choose either Kedarnath or Badrinath for a single-dham journey.",
     dhamSlugs: ["kedarnath", "badrinath"],
-    priceLabel: "Contact for Price",
+    priceLabel: "Official Badrinath & Kedarnath rates",
   },
 ] as const;
 
@@ -64,6 +64,9 @@ export const getYatraCategory = (categoryId: string) =>
 export const getYatraPath = (mode: YatraMode, categoryId: string) =>
   `/chardham-by-${mode}/${categoryId}`;
 
+export const getYatraSectionPath = (mode: YatraMode, categoryId: string) =>
+  `/chardham-by-${mode}#package-${categoryId}`;
+
 export const yatraNavigation = [
   {
     label: "Chardham by Road",
@@ -71,7 +74,7 @@ export const yatraNavigation = [
     options: yatraCategories.map(({ id, title }) => ({
       id,
       label: title,
-      href: getYatraPath("road", id),
+      href: getYatraSectionPath("road", id),
     })),
   },
   {
@@ -80,7 +83,7 @@ export const yatraNavigation = [
     options: yatraCategories.map(({ id, title }) => ({
       id,
       label: title,
-      href: getYatraPath("air", id),
+      href: getYatraSectionPath("air", id),
     })),
   },
 ] as const;
@@ -245,14 +248,14 @@ export const accommodationOverview = [
   {
     title: "Accommodation",
     description:
-      "Stay details, property names, room types and availability will be added after the client confirms the information for publication.",
-    status: "Property details coming soon",
+      "The supplied package documents list hotel names by destination and category. See the directory for source-listed properties; the final property, room and availability must be confirmed for your dates.",
+    status: "Source-listed properties · subject to availability",
   },
   {
     title: "Food & meal plans",
     description:
-      "Meal options and inclusions will be confirmed for each itinerary. Please ask the travel team about dietary requirements.",
-    status: "Meal details to be confirmed",
+      "The Badrinath 04 Nights / 05 Days Delhi package includes daily breakfast and dinner on MAP basis. Meal plans for other itineraries must be confirmed in the package quotation.",
+    status: "Meal plan is package-specific",
   },
 ] as const;
 

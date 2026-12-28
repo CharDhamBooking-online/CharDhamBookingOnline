@@ -4,14 +4,57 @@ import { PageHero } from "@/components/page-hero";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { EnquiryForm } from "@/components/enquiry-form";
-import { business, contactMapHref } from "@/lib/site";
+import type { EnquiryFormInitialBooking } from "@/components/enquiry-form";
+import { business, contactMapHref, yatraCategories } from "@/lib/site";
+import { hotelCategories } from "@/lib/yatra-packages";
 
 export const metadata: Metadata = {
   title: "Contact Us",
   description: "Contact Chardham Booking Online in Kankhal, Haridwar to discuss your Chardham Yatra plans.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const getParam = (name: string) => {
+    const value = params[name];
+    return typeof value === "string" ? value : "";
+  };
+  const categoryId = getParam("categoryId");
+  const category = yatraCategories.find(({ id }) => id === categoryId);
+  const passengerCountInput = getParam("passengers");
+  const passengerCount = Number(passengerCountInput);
+  const hasValidPassengerCount =
+    passengerCountInput === "" ||
+    (Number.isInteger(passengerCount) && passengerCount >= 1 && passengerCount <= 30);
+  const hotelCategory = getParam("hotelCategory");
+  const selectedRateInput = getParam("selectedRate");
+  const selectedRate = /^\d{1,8}$/.test(selectedRateInput)
+    ? Number(selectedRateInput)
+    : selectedRateInput === "quote"
+      ? null
+      : undefined;
+  const travelType = getParam("travelType") === "air" ? "air" : "road";
+  const confirmedHotelCategory = hotelCategories.find(
+    (categoryName) => categoryName === hotelCategory,
+  );
+  const initialBooking: EnquiryFormInitialBooking | undefined =
+    category && hasValidPassengerCount
+      ? {
+          packageName: getParam("package").slice(0, 180),
+          categoryId: category.id,
+          ...(passengerCountInput ? { passengerCount } : {}),
+          hotelCategory: confirmedHotelCategory ?? "",
+          vehicle: getParam("vehicle").slice(0, 100),
+          travelType,
+          pickupLocation: getParam("pickupLocation").slice(0, 120),
+          ...(selectedRate !== undefined ? { selectedRate } : {}),
+        }
+      : undefined;
+
   return (
     <>
       <SiteHeader />
@@ -35,7 +78,7 @@ export default function ContactPage() {
             <div className="contact-form-panel" id="enquiry-form">
               <h2>Send us an enquiry</h2>
               <p>Share your travel preferences and our team will follow up about the details.</p>
-              <EnquiryForm />
+              <EnquiryForm initialBooking={initialBooking} />
             </div>
           </div>
           <div className="shell map-wrap">

@@ -134,20 +134,34 @@ export function YatraTransportSection({ mode }: { mode: YatraMode }) {
   );
 }
 
-export function YatraPriceSection({ title = "Chardham Yatra Starting Price 2027" }: { title?: string }) {
+export function YatraPriceSection({
+  title = "Chardham Yatra Starting Price 2027",
+  mode = "air",
+}: {
+  title?: string;
+  mode?: YatraMode;
+}) {
+  const isRoad = mode === "road";
   return (
     <section className="yatra-price-section section-pad">
       <div className="shell yatra-price-panel">
         <div>
-          <span className="eyebrow eyebrow-light">2027 package information</span>
+          <span className="eyebrow eyebrow-light">
+            {isRoad ? "2027 published package rates" : "2027 package information"}
+          </span>
           <h2>{title}</h2>
           <p>
-            {yatraPriceNotice}. Contact our team for the latest rates. A
-            downloadable price list will be added after rates are confirmed.
+            {isRoad
+              ? "Official road rates are listed by route, departure city, passenger count, vehicle and hotel category in the package details. Teen Dham rates have not been supplied. GST at 5% is extra."
+              : `${yatraPriceNotice}. Helicopter fares are not supplied; contact our team for a quote. Road rates are not used for air packages.`}
           </p>
         </div>
-        <Link className="button button-light" href="/contact#enquiry-form">
-          Contact for latest rates <ArrowUpRight size={16} aria-hidden="true" />
+        <Link
+          className="button button-light"
+          href={isRoad ? "/chardham-by-road/chardham-yatra" : "/contact#enquiry-form"}
+        >
+          {isRoad ? "View official road rates" : "Contact for Quote"}{" "}
+          <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
       </div>
     </section>
@@ -179,6 +193,11 @@ export function YatraAccommodationSection() {
                   <span className="stay-status">{item.status}</span>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
+                  {index === 0 && (
+                    <Link className="stay-directory-link" href="/hotels">
+                      View source-listed hotel names
+                    </Link>
+                  )}
                 </div>
               </article>
             );
@@ -193,7 +212,27 @@ export function YatraAccommodationSection() {
   );
 }
 
-export function YatraContactSection() {
+export function YatraContactSection({
+  packageName,
+  categoryId,
+  mode,
+}: {
+  packageName?: string;
+  categoryId?: string;
+  mode?: YatraMode;
+}) {
+  const enquiryQuery =
+    packageName && categoryId && mode
+      ? new URLSearchParams({
+          package: packageName,
+          categoryId,
+          travelType: mode,
+        }).toString()
+      : "";
+  const enquiryHref = enquiryQuery
+    ? `/contact?${enquiryQuery}#enquiry-form`
+    : "/contact#enquiry-form";
+
   return (
     <section className="yatra-contact-section">
       <div className="shell yatra-contact-inner">
@@ -202,7 +241,7 @@ export function YatraContactSection() {
           <h2>Need help choosing your yatra?</h2>
           <p>Contact our team to discuss your preferred dham combination and travel mode.</p>
         </div>
-        <Link className="button" href="/contact#enquiry-form">
+        <Link className="button" href={enquiryHref}>
           Plan your yatra <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
       </div>

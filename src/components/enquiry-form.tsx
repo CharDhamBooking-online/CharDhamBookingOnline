@@ -6,9 +6,24 @@ import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { enquirySchema, type EnquiryFormValues, type EnquiryInput } from "@/lib/enquiry-schema";
-import { yatraCategories } from "@/lib/site";
+import { yatraCategories, yatraCategoryIds } from "@/lib/site";
 
-export function EnquiryForm() {
+export type EnquiryFormInitialBooking = {
+  packageName: string;
+  categoryId: (typeof yatraCategoryIds)[number];
+  passengerCount?: number;
+  hotelCategory?: string;
+  vehicle?: string;
+  travelType: "road" | "air";
+  pickupLocation?: string;
+  selectedRate?: number | null;
+};
+
+export function EnquiryForm({
+  initialBooking,
+}: {
+  initialBooking?: EnquiryFormInitialBooking;
+}) {
   const router = useRouter();
   const [responseMessage, setResponseMessage] = useState("");
   const [responseKind, setResponseKind] = useState<"success" | "error" | "">("");
@@ -20,11 +35,29 @@ export function EnquiryForm() {
   } = useForm<EnquiryFormValues, undefined, EnquiryInput>({
     resolver: zodResolver(enquirySchema),
     defaultValues: {
-      travelOption: "road",
-      selectedPackages: [],
+      travelOption: initialBooking?.travelType ?? "road",
+      selectedPackages: initialBooking ? [initialBooking.categoryId] : [],
+      packageDetails: initialBooking
+        ? [
+            initialBooking.packageName,
+            initialBooking.passengerCount
+              ? `${initialBooking.passengerCount} passengers`
+              : "",
+            initialBooking.hotelCategory ? `${initialBooking.hotelCategory} hotels` : "",
+            initialBooking.vehicle ? `Vehicle: ${initialBooking.vehicle}` : "",
+            initialBooking.selectedRate === undefined
+              ? ""
+              : initialBooking.selectedRate === null
+              ? "Rate: Contact for Quote"
+              : `Rate: ₹${initialBooking.selectedRate.toLocaleString("en-IN")} per person before GST`,
+          ]
+            .filter(Boolean)
+            .join(" · ")
+        : "",
       messagingConsent: false,
-      adults: 1,
+      adults: initialBooking?.passengerCount ?? 1,
       children: 0,
+      pickupLocation: initialBooking?.pickupLocation ?? "",
     },
   });
 
@@ -43,6 +76,7 @@ export function EnquiryForm() {
         message?: string;
         reference?: string;
         saved?: boolean;
+        emailState?: "sent" | "failed" | "pending";
         phoneNotificationState?: "not-configured" | "partial";
       } = await response.json();
 
@@ -58,10 +92,11 @@ export function EnquiryForm() {
       }
 
       if (data.reference) {
-        const notificationQuery = data.phoneNotificationState
-          ? `?notification=${data.phoneNotificationState}`
-          : "";
-        router.push(`/enquiry-received/${encodeURIComponent(data.reference)}${notificationQuery}`);
+        const query = new URLSearchParams();
+        if (data.phoneNotificationState) query.set("notification", data.phoneNotificationState);
+        if (data.emailState) query.set("email", data.emailState);
+        const queryString = query.size > 0 ? `?${query.toString()}` : "";
+        router.push(`/enquiry-received/${encodeURIComponent(data.reference)}${queryString}`);
         return;
       }
       setResponseMessage("Your enquiry was received, but we could not open its reference page. Please contact us to follow up.");
@@ -150,6 +185,7 @@ export function EnquiryForm() {
         <label className="honeypot" aria-hidden="true" tabIndex={-1}>
           Website <input tabIndex={-1} autoComplete="off" {...register("website")} />
         </label>
+        <input type="hidden" {...register("packageDetails")} />
       </div>
       {responseMessage && (
         <p className={`form-response ${responseKind}`} role="status" aria-live="polite">

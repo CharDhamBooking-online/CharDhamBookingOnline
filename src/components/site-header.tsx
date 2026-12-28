@@ -60,6 +60,9 @@ export function SiteHeader() {
           className={`main-nav${menuOpen ? " is-open" : ""}`}
           aria-label="Main navigation"
         >
+          <Link href="/" onClick={closeMenus}>
+            Home
+          </Link>
           {yatraNavigation.map((item) => (
             <div
               className={`nav-dropdown${openDropdown === item.href ? " is-expanded" : ""}`}

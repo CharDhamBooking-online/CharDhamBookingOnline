@@ -12,11 +12,13 @@ import {
   YatraPriceSection,
   YatraTransportSection,
 } from "@/components/yatra-information-sections";
+import { OfficialRoadPackages } from "@/components/official-road-packages";
 import {
   dhams,
   getYatraCategory,
   type YatraMode,
 } from "@/lib/site";
+import { officialRoadPackages } from "@/lib/yatra-packages";
 
 export function YatraDetailPage({
   mode,
@@ -30,15 +32,37 @@ export function YatraDetailPage({
 
   const isRoad = mode === "road";
   const pagePath = `/chardham-by-${mode}`;
+  const packageRates = officialRoadPackages.filter(
+    (pack) => pack.categoryId === category.id,
+  );
   const packageDhams = category.dhamSlugs
     .map((slug) => dhams.find((dham) => dham.slug === slug))
     .filter((dham): dham is (typeof dhams)[number] => Boolean(dham));
   const isSingleChoice = category.id === "ek-dham-yatra";
+  const enquiryQuery = new URLSearchParams({
+    package: category.title,
+    categoryId: category.id,
+    travelType: mode,
+  });
+  const enquiryHref = `/contact?${enquiryQuery.toString()}#enquiry-form`;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: `${category.title} by ${mode === "road" ? "Road" : "Air"}`,
+    description: category.description,
+    url: `https://chardhambookingonline.com${pagePath}/${category.id}`,
+  };
 
   return (
     <>
       <SiteHeader />
       <main className="yatra-page">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         <YatraBanner
           title={category.title}
           modeLabel={isRoad ? "Chardham by Road" : "Chardham by Air · Helicopter"}
@@ -121,17 +145,25 @@ export function YatraDetailPage({
               <h2>{category.title}</h2>
               <p>{category.description}</p>
             </div>
-            <Link className="button button-saffron" href="/contact#enquiry-form">
+            <Link className="button button-saffron" href={enquiryHref}>
               Ask about this package <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </section>
 
+        {isRoad ? (
+          <OfficialRoadPackages packages={packageRates} />
+        ) : (
+          <YatraPriceSection title={`${category.title} Starting Price 2027`} mode="air" />
+        )}
         <YatraDatesSection dhamSlugs={category.dhamSlugs} />
         <YatraTransportSection mode={mode} />
-        <YatraPriceSection title={`${category.title} Starting Price 2027`} />
         <YatraAccommodationSection />
-        <YatraContactSection />
+        <YatraContactSection
+          packageName={category.title}
+          categoryId={category.id}
+          mode={mode}
+        />
       </main>
       <SiteFooter />
     </>

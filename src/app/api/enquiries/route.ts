@@ -3,22 +3,187 @@ import { Resend } from "resend";
 import { createClient } from "@supabase/supabase-js";
 import { enquirySchema } from "@/lib/enquiry-schema";
 import { business, yatraCategories } from "@/lib/site";
+import {
+  buildCustomerEnquiryEmail,
+  buildOwnerEnquiryEmail,
+  type EnquiryEmailData,
+} from "@/lib/enquiry-email";
 import { getMsg91Configuration, sendMsg91Sms, sendMsg91WhatsApp, toMsg91Mobile } from "@/lib/msg91";
 
 function configuration() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const resendKey = process.env.RESEND_API_KEY;
-  const from = process.env.RESEND_FROM_EMAIL;
-  if (!url || !serviceKey || !resendKey || !from) return null;
+  const from = process.env.FROM_EMAIL || process.env.RESEND_FROM_EMAIL;
+  const ownerEmail = process.env.OWNER_EMAIL || business.email;
+  if (!url || !serviceKey) return null;
   return {
     database: createClient(url, serviceKey, {
       auth: { autoRefreshToken: false, persistSession: false },
     }),
-    mailer: new Resend(resendKey),
+    mailer: resendKey ? new Resend(resendKey) : null,
     from,
+    ownerEmail,
     msg91: getMsg91Configuration(),
   };
+}
+
+type EmailStatus = "pending" | "sending" | "sent" | "failed";
+type EmailRecipient = "customer" | "owner";
+
+type SavedEnquiry = Omit<EnquiryEmailData, "submittedAt"> & {
+  id: string;
+  created_at: string;
+  customer_email_status: EmailStatus;
+  owner_email_status: EmailStatus;
+};
+
+function emailStatusColumn(recipient: EmailRecipient) {
+  return recipient === "customer" ? "customer_email_status" : "owner_email_status";
+}
+
+function emailSentAtColumn(recipient: EmailRecipient) {
+  return recipient === "customer" ? "customer_email_sent_at" : "owner_email_sent_at";
+}
+
+function emailErrorCategory(statusCode: number | undefined) {
+  if (statusCode === 401) return "authentication_rejected";
+  if (statusCode === 403) return "sender_not_authorized";
+  if (statusCode === 422) return "invalid_email_request";
+  if (statusCode === 429) return "provider_rate_limited";
+  if (statusCode !== undefined && statusCode >= 500) return "provider_unavailable";
+  return "provider_error";
+}
+
+function getErrorStatusCode(error: unknown) {
+  if (typeof error !== "object" || error === null || !("statusCode" in error)) return undefined;
+  const statusCode = error.statusCode;
+  return typeof statusCode === "number" ? statusCode : undefined;
+}
+
+function emailData(enquiry: SavedEnquiry): EnquiryEmailData {
+  return {
+    reference: enquiry.reference,
+    submittedAt: enquiry.created_at,
+    fullName: enquiry.fullName,
+    email: enquiry.email,
+    mobile: enquiry.mobile,
+    travelOption: enquiry.travelOption,
+    packageName: enquiry.packageName,
+    preferredDate: enquiry.preferredDate,
+    adults: enquiry.adults,
+    children: enquiry.children,
+    pickupLocation: enquiry.pickupLocation,
+    messagingConsentAt: enquiry.messagingConsentAt,
+    specialRequirements: enquiry.specialRequirements,
+    message: enquiry.message,
+    packageDetails: enquiry.packageDetails || null,
+  };
+}
+
+async function setEmailStatus(
+  services: NonNullable<ReturnType<typeof configuration>>,
+  enquiry: SavedEnquiry,
+  recipient: EmailRecipient,
+  status: Exclude<EmailStatus, "pending" | "sending">,
+) {
+  const statusColumn = emailStatusColumn(recipient);
+  const sentAtColumn = emailSentAtColumn(recipient);
+  const timestamp = new Date().toISOString();
+  const update = {
+    [statusColumn]: status,
+    ...(status === "sent" ? { [sentAtColumn]: timestamp } : {}),
+    ...(status === "sent" && recipient === "customer" ? { customer_acknowledged_at: timestamp } : {}),
+    ...(status === "sent" && recipient === "owner" ? { business_notified_at: timestamp } : {}),
+  };
+  const { error } = await services.database
+    .from("enquiries")
+    .update(update)
+    .eq("id", enquiry.id);
+  if (error) {
+    console.error("Could not save enquiry email status.", {
+      recipient,
+      code: error.code,
+    });
+    return false;
+  }
+  return true;
+}
+
+async function sendEnquiryEmail(
+  services: NonNullable<ReturnType<typeof configuration>>,
+  enquiry: SavedEnquiry,
+  recipient: EmailRecipient,
+): Promise<EmailStatus> {
+  const statusColumn = emailStatusColumn(recipient);
+  const currentStatus = enquiry[statusColumn];
+  if (currentStatus !== "pending") return currentStatus;
+
+  const { data: claim, error: claimError } = await services.database
+    .from("enquiries")
+    .update({ [statusColumn]: "sending" })
+    .eq("id", enquiry.id)
+    .eq(statusColumn, "pending")
+    .select("id")
+    .maybeSingle();
+  if (claimError) {
+    console.error("Could not claim enquiry email delivery.", {
+      recipient,
+      code: claimError.code,
+    });
+    return "pending";
+  }
+  if (!claim) return "sending";
+
+  const recipientEmail = recipient === "customer" ? enquiry.email : services.ownerEmail;
+  if (!services.mailer || !services.from || !recipientEmail) {
+    console.error("Enquiry email delivery is not configured.", {
+      recipient,
+      missingApiKey: !services.mailer,
+      missingFromAddress: !services.from,
+      missingRecipient: !recipientEmail,
+    });
+    await setEmailStatus(services, enquiry, recipient, "failed");
+    return "failed";
+  }
+
+  const data = emailData(enquiry);
+  const email = recipient === "customer"
+    ? buildCustomerEnquiryEmail(data)
+    : buildOwnerEnquiryEmail(data);
+  try {
+    const result = await services.mailer.emails.send({
+      from: services.from,
+      to: recipientEmail,
+      subject: email.subject,
+      text: email.text,
+      html: email.html,
+      ...(recipient === "owner" ? { replyTo: enquiry.email } : {}),
+    });
+    if (result.error) {
+      const statusCode = getErrorStatusCode(result.error);
+      console.error("Resend rejected an enquiry email.", {
+        recipient,
+        statusCode,
+        category: emailErrorCategory(statusCode),
+      });
+      await setEmailStatus(services, enquiry, recipient, "failed");
+      return "failed";
+    }
+  } catch (error) {
+    const statusCode = getErrorStatusCode(error);
+    console.error("Resend enquiry email request failed.", {
+      recipient,
+      statusCode,
+      category: emailErrorCategory(statusCode),
+    });
+    await setEmailStatus(services, enquiry, recipient, "failed");
+    return "failed";
+  }
+
+  return await setEmailStatus(services, enquiry, recipient, "sent")
+    ? "sent"
+    : "sending";
 }
 
 function enquiryDetails(
@@ -33,6 +198,7 @@ function enquiryDetails(
     `Email: ${enquiry.email}`,
     `Travel option: ${enquiry.travelOption === "air" ? "Chardham by Air / Helicopter" : "Chardham by Road"}`,
     `What to explore: ${packageNames.join(", ") || "Not specified"}`,
+    `Package quote details: ${enquiry.packageDetails || "No specific quote selected"}`,
     `Preferred date: ${enquiry.preferredDate}`,
     `Adults: ${enquiry.adults}`,
     `Children: ${enquiry.children}`,
@@ -65,7 +231,7 @@ export async function POST(request: Request) {
   const services = configuration();
   if (!services) {
     return Response.json(
-      { message: "The enquiry service is not configured yet. Please contact us by phone or email." },
+      { message: "The enquiry service is temporarily unavailable. Please contact us by phone or email." },
       { status: 503 },
     );
   }
@@ -109,10 +275,10 @@ export async function POST(request: Request) {
     return Response.json({ message: "Too many enquiries were sent from this connection. Please try again later." }, { status: 429 });
   }
 
-  const { database, mailer, from } = services;
+  const { database } = services;
   let record = await database
     .from("enquiries")
-    .select("id, reference, business_notified_at, customer_acknowledged_at, customer_whatsapp_submitted_at, business_whatsapp_submitted_at, customer_sms_submitted_at, business_sms_submitted_at")
+    .select("id, reference, full_name, email, mobile, travel_option, package_name, package_details, preferred_date, adults, children, pickup_location, messaging_consent_at, special_requirements, message, created_at, customer_email_status, owner_email_status, business_notified_at, customer_acknowledged_at, customer_whatsapp_submitted_at, business_whatsapp_submitted_at, customer_sms_submitted_at, business_sms_submitted_at")
     .eq("submission_id", enquiry.submissionId)
     .maybeSingle();
 
@@ -130,7 +296,9 @@ export async function POST(request: Request) {
         mobile: enquiry.mobile,
         email: enquiry.email,
         travel_option: enquiry.travelOption,
-        package_name: packageName || null,
+        package_name:
+          enquiry.packageDetails?.split(" · ")[0] || packageName || null,
+        package_details: enquiry.packageDetails || null,
         messaging_consent_at: new Date().toISOString(),
         preferred_date: enquiry.preferredDate,
         adults: enquiry.adults,
@@ -139,13 +307,13 @@ export async function POST(request: Request) {
         special_requirements: enquiry.specialRequirements || null,
         message: enquiry.message || null,
       })
-      .select("id, reference, business_notified_at, customer_acknowledged_at, customer_whatsapp_submitted_at, business_whatsapp_submitted_at, customer_sms_submitted_at, business_sms_submitted_at")
+      .select("id, reference, full_name, email, mobile, travel_option, package_name, package_details, preferred_date, adults, children, pickup_location, messaging_consent_at, special_requirements, message, created_at, customer_email_status, owner_email_status, business_notified_at, customer_acknowledged_at, customer_whatsapp_submitted_at, business_whatsapp_submitted_at, customer_sms_submitted_at, business_sms_submitted_at")
       .single();
 
     if (inserted.error) {
       const retryLookup = await database
         .from("enquiries")
-        .select("id, reference, business_notified_at, customer_acknowledged_at, customer_whatsapp_submitted_at, business_whatsapp_submitted_at, customer_sms_submitted_at, business_sms_submitted_at")
+        .select("id, reference, full_name, email, mobile, travel_option, package_name, package_details, preferred_date, adults, children, pickup_location, messaging_consent_at, special_requirements, message, created_at, customer_email_status, owner_email_status, business_notified_at, customer_acknowledged_at, customer_whatsapp_submitted_at, business_whatsapp_submitted_at, customer_sms_submitted_at, business_sms_submitted_at")
         .eq("submission_id", enquiry.submissionId)
         .maybeSingle();
       if (retryLookup.error || !retryLookup.data) {
@@ -162,64 +330,35 @@ export async function POST(request: Request) {
     return Response.json({ message: "We could not save your enquiry. Please contact us directly." }, { status: 503 });
   }
 
-  if (!saved.business_notified_at) {
-    const details = enquiryDetails(saved.reference, enquiry, packageNames);
-    const notification = await mailer.emails.send({
-      from,
-      to: business.email,
-      replyTo: enquiry.email,
-      subject: `New Chardham enquiry ${saved.reference}`,
-      text: details,
-    });
-
-    if (notification.error) {
-      await database.from("enquiries").update({ notification_status: "failed" }).eq("id", saved.id);
-      return Response.json(
-        { saved: true, reference: saved.reference, message: `Your enquiry was recorded as ${saved.reference}, but we could not notify our team by email. Please call ${business.phone} to follow up.` },
-        { status: 502 },
-      );
-    }
-    const marked = await database
-      .from("enquiries")
-      .update({ business_notified_at: new Date().toISOString(), notification_status: "pending" })
-      .eq("id", saved.id);
-    if (marked.error) {
-      return Response.json(
-        { saved: true, reference: saved.reference, message: `Your enquiry was recorded as ${saved.reference}, but its email status could not be saved. Please call ${business.phone} to follow up.` },
-        { status: 502 },
-      );
-    }
-  }
-
-  if (!saved.customer_acknowledged_at) {
-    const details = enquiryDetails(saved.reference, enquiry, packageNames);
-    const acknowledgement = await mailer.emails.send({
-      from,
-      to: enquiry.email,
-      subject: `We received your Chardham enquiry ${saved.reference}`,
-      text: `Thank you for contacting ${business.name}. Your enquiry draft is below. This is not a booking confirmation. Our team will contact you to discuss the details. For urgent follow-up, call ${business.phone}.\n\n${details}`,
-    });
-    if (acknowledgement.error) {
-      await database.from("enquiries").update({ notification_status: "failed" }).eq("id", saved.id);
-      return Response.json(
-        { saved: true, reference: saved.reference, message: `Your enquiry was recorded as ${saved.reference}, but we could not send the acknowledgement email. Please call ${business.phone} to follow up.` },
-        { status: 502 },
-      );
-    }
-    const marked = await database
-      .from("enquiries")
-      .update({
-        customer_acknowledged_at: new Date().toISOString(),
-        notification_status: "sent",
-      })
-      .eq("id", saved.id);
-    if (marked.error) {
-      return Response.json(
-        { saved: true, reference: saved.reference, message: `Your enquiry was recorded as ${saved.reference}, but its notification status could not be saved. Please call ${business.phone} to follow up.` },
-        { status: 502 },
-      );
-    }
-  }
+  const savedEnquiry: SavedEnquiry = {
+    id: saved.id,
+    reference: saved.reference,
+    created_at: saved.created_at,
+    fullName: saved.full_name,
+    email: saved.email,
+    mobile: saved.mobile,
+    travelOption: saved.travel_option,
+    packageName: saved.package_name,
+    preferredDate: saved.preferred_date,
+    adults: saved.adults,
+    children: saved.children,
+    pickupLocation: saved.pickup_location,
+    messagingConsentAt: saved.messaging_consent_at,
+    specialRequirements: saved.special_requirements,
+    message: saved.message,
+    packageDetails: saved.package_details,
+    customer_email_status: saved.customer_email_status,
+    owner_email_status: saved.owner_email_status,
+  };
+  const [customerEmailStatus, ownerEmailStatus] = await Promise.all([
+    sendEnquiryEmail(services, savedEnquiry, "customer"),
+    sendEnquiryEmail(services, savedEnquiry, "owner"),
+  ]);
+  const emailState = customerEmailStatus === "sent" && ownerEmailStatus === "sent"
+    ? "sent"
+    : customerEmailStatus === "failed" || ownerEmailStatus === "failed"
+      ? "failed"
+      : "pending";
 
   const { msg91 } = services;
   if (!msg91) {
@@ -232,6 +371,7 @@ export async function POST(request: Request) {
       {
         saved: true,
         reference: saved.reference,
+        emailState,
         phoneNotificationState: "not-configured",
       },
       { status: 201 },
@@ -317,6 +457,7 @@ export async function POST(request: Request) {
       {
         saved: true,
         reference: saved.reference,
+        emailState,
         phoneNotificationState: "partial",
       },
       { status: 201 },
@@ -332,6 +473,7 @@ export async function POST(request: Request) {
       {
         saved: true,
         reference: saved.reference,
+        emailState,
         message: `Your enquiry notifications were submitted, but their status could not be saved. Please keep reference ${saved.reference} for follow-up.`,
       },
       { status: 502 },
@@ -339,7 +481,7 @@ export async function POST(request: Request) {
   }
 
   return Response.json(
-    { saved: true, reference: saved.reference },
+    { saved: true, reference: saved.reference, emailState },
     { status: 201 },
   );
 }

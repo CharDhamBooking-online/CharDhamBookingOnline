@@ -19,6 +19,7 @@ export const enquirySchema = z.object({
     .refine((ids) => new Set(ids).size === ids.length, "Choose each package only once")
     .optional()
     .default([]),
+  packageDetails: z.string().trim().max(800).optional().default(""),
   messagingConsent: z.boolean().refine((consented) => consented, "Please consent to WhatsApp and SMS updates"),
   preferredDate: z.string().date("Choose a valid travel date"),
   adults: z.number().int().min(1).max(30),
