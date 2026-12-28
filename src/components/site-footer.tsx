@@ -41,7 +41,26 @@ export function SiteFooter() {
       </div>
       <div className="footer-bottom">
         <div className="shell footer-bottom-inner">
-          <span>© {new Date().getFullYear()} Chardham Booking Online</span>
+          <span>
+            © {new Date().getFullYear()} Chardham Booking Online. All Rights Reserved.{" "}
+            <span aria-hidden="true">|</span> Developed by{" "}
+            <a
+              href="https://github.com/AbhayCodes1"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Abhay Singh
+            </a>{" "}
+            ·{" "}
+            <a
+              href="https://www.linkedin.com/in/abhay-singh-codes1/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abhay Singh on LinkedIn (opens in a new tab)"
+            >
+              LinkedIn
+            </a>
+          </span>
           <div className="legal-links">
             <Link href="/privacy-policy">Privacy</Link>
             <Link href="/terms-and-conditions">Terms</Link>
