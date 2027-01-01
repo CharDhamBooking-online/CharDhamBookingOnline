@@ -3,6 +3,15 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://chardhambookingonline.com"),
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+      { url: "/chardham-favicon.png", type: "image/png" },
+    ],
+    apple: [
+      { url: "/chardham-favicon.png", type: "image/png" },
+    ],
+  },
   title: {
     default: "Chardham Booking Online | Plan Your Himalayan Yatra",
     template: "%s | Chardham Booking Online",
