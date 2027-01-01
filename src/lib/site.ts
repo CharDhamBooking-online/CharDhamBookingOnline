@@ -207,32 +207,49 @@ export const yatraDates = dhams.map(({ slug, name }) => ({
   slug,
   name,
   opening2027: "Dates to be announced",
-  closing2026: "Dates to be announced",
 }));
 
 export const yatraPriceNotice = "Updated package rates coming soon";
 
 export const roadVehicles = [
   {
-    title: "Chardham Yatra by Car",
+    title: "Chardham Yatra by Dzire / Car",
     description:
-      "Representative photo of a car used for pilgrimage travel. The actual vehicle and availability must be confirmed for your dates.",
-    image: "/images/dhams/tour-car.jpg",
-    alt: "White car used for pilgrimage travel",
+      "Dzire and car photos supplied for this fleet. The actual vehicle and availability must be confirmed for your dates.",
+    image: "/images/transport/dzire-1.jpeg",
+    images: [
+      "/images/transport/dzire-1.jpeg",
+      "/images/transport/dzire-2.jpeg",
+      "/images/transport/dzire-3.jpeg",
+      "/images/transport/dzire-4.jpeg",
+      "/images/transport/dzire-5.jpeg",
+      "/images/transport/dzire-6.jpeg",
+    ],
+    alt: "Dzire supplied for Chardham Yatra",
   },
   {
     title: "Chardham Yatra by Innova / SUV",
     description:
-      "Representative Innova photo from VacationHolidays. The assigned vehicle and travel terms are confirmed after enquiry.",
-    image: "/images/dhams/tour-suv.jpg",
-    alt: "Toyota Innova photographed in a mountain landscape",
+      "Innova/SUV photos supplied for this fleet. The assigned vehicle and travel terms are confirmed after enquiry.",
+    image: "/images/transport/suv-1-optimized.webp",
+    images: [
+      "/images/transport/suv-1-optimized.webp",
+      "/images/transport/suv-2-optimized.webp",
+      "/images/transport/suv-3-optimized.webp",
+    ],
+    alt: "Innova or SUV supplied for Chardham Yatra",
   },
   {
     title: "Chardham Yatra by Traveller / Bus",
     description:
-      "Representative Traveller photo from VacationHolidays. Seating, vehicle type and availability depend on your group and dates.",
-    image: "/images/dhams/tour-traveller.jpg",
-    alt: "White Force Traveller minibus parked roadside",
+      "Tempo Traveller photos supplied for this fleet. Seating, vehicle type and availability depend on your group and dates.",
+    image: "/images/transport/traveller-1.jpe",
+    images: [
+      "/images/transport/traveller-1.jpe",
+      "/images/transport/traveller-2.jpe",
+      "/images/transport/traveller-3.jpe",
+    ],
+    alt: "Tempo Traveller supplied for Chardham Yatra",
   },
 ] as const;
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PageHero } from "@/components/page-hero";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -49,6 +50,50 @@ export default function HotelsPage() {
                 </article>
               ))}
             </div>
+            <div className="hotel-photo-gallery">
+              {Array.from({ length: 11 }, (_, index) => (
+                <figure className="hotel-photo-card" key={index}>
+                  <div className="hotel-photo-image">
+                    <Image
+                      src={`/images/hotels/hotel-${index + 1}.jpeg`}
+                      alt={`Client-supplied hotel photo ${index + 1}`}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    />
+                  </div>
+                  <figcaption>Client-supplied hotel photo {index + 1}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <section className="hotel-rate-sheet">
+              <div>
+                <span className="eyebrow">Supplied rate document</span>
+                <h2>Chardham Hotels &amp; Transport B2B Rate Sheet</h2>
+                <p>
+                  Download the exact source workbook or the printable PDF with
+                  the hotel and transport rates supplied for May and June 2027.
+                  The PDF preserves the source’s rate-validity notice and
+                  availability caveats.
+                </p>
+                <div className="hotel-rate-actions">
+                  <a
+                    className="button button-saffron"
+                    href="/documents/Chardham-Hotels-Transport-B2B-Rates-May-June-2027.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Download rate list PDF
+                  </a>
+                  <a
+                    className="hotel-rate-secondary"
+                    href="/documents/Chardham-Hotels-Transport-B2B-Rates-May-June-2027.xlsx"
+                    download
+                  >
+                    Download source XLSX
+                  </a>
+                </div>
+              </div>
+            </section>
             <p className="official-hotel-footnote">
               The B2B spreadsheet states that room availability is subject to
               confirmation. It prints “Jwalaji” where the package PDFs print

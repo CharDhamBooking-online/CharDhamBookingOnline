@@ -32,7 +32,7 @@ export function YatraDatesSection({
       <div className="shell">
         <div className="yatra-section-heading">
           <span className="eyebrow">Season information</span>
-          <h2>Chardham Yatra Opening &amp; Closing Dates</h2>
+          <h2>Chardham Yatra Opening Dates 2027</h2>
           <p>
             Dates will be updated when confirmed by official sources. Check
             current announcements before making travel plans.
@@ -47,13 +47,6 @@ export function YatraDatesSection({
                 <span>
                   <strong>Opening Dates 2027</strong>
                   {date.opening2027}
-                </span>
-              </p>
-              <p>
-                <CalendarDays size={17} aria-hidden="true" />
-                <span>
-                  <strong>Closing Dates 2026</strong>
-                  {date.closing2026}
                 </span>
               </p>
             </article>
@@ -85,13 +78,21 @@ export function YatraTransportSection({ mode }: { mode: YatraMode }) {
                 const Icon = index === 2 ? Bus : Car;
                 return (
                   <article className="transport-card" key={vehicle.title}>
-                    <div className="yatra-image transport-card-image">
-                      <Image
-                        src={vehicle.image}
-                        alt={vehicle.alt}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      />
+                  <div className={`transport-photo-gallery transport-photo-count-${vehicle.images.length}`}>
+                    {vehicle.images.map((image, imageIndex) => (
+                      <div className="yatra-image transport-card-image" key={image}>
+                        <Image
+                          src={image}
+                          alt={`${vehicle.alt} ${imageIndex + 1}`}
+                          fill
+                          sizes={
+                            vehicle.images.length > 1
+                              ? "(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 16vw"
+                              : "(max-width: 640px) 100vw, 33vw"
+                          }
+                        />
+                      </div>
+                    ))}
                       <span className="transport-icon">
                         <Icon size={21} aria-hidden="true" />
                       </span>
@@ -123,12 +124,11 @@ export function YatraTransportSection({ mode }: { mode: YatraMode }) {
                 </article>
               )}
         </div>
-        <p className="yatra-photo-credit">
-          {isRoad ? "Representative vehicle photos" : "Representative helicopter photo"}:{" "}
-          <a href="https://thevacationholidays.com/chardham-yatra/" target="_blank" rel="noreferrer">
-            The Vacation Holidays
-          </a>
-        </p>
+        {isRoad && (
+          <p className="yatra-photo-credit">
+            Client-supplied vehicle photos · actual vehicle and availability require confirmation.
+          </p>
+        )}
       </div>
     </section>
   );

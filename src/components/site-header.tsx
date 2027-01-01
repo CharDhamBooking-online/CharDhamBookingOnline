@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { business, navigation, yatraNavigation } from "@/lib/site";
@@ -9,6 +10,15 @@ import { business, navigation, yatraNavigation } from "@/lib/site";
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [currentHash, setCurrentHash] = useState("");
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const updateHash = () => setCurrentHash(window.location.hash);
+    updateHash();
+    window.addEventListener("hashchange", updateHash);
+    return () => window.removeEventListener("hashchange", updateHash);
+  }, []);
 
   function closeMenus() {
     setMenuOpen(false);
@@ -60,7 +70,12 @@ export function SiteHeader() {
           className={`main-nav${menuOpen ? " is-open" : ""}`}
           aria-label="Main navigation"
         >
-          <Link href="/" onClick={closeMenus}>
+          <Link
+            href="/"
+            onClick={closeMenus}
+            className={pathname === "/" ? "is-active" : undefined}
+            aria-current={pathname === "/" ? "page" : undefined}
+          >
             Home
           </Link>
           {yatraNavigation.map((item) => (
@@ -70,9 +85,10 @@ export function SiteHeader() {
             >
               <div className="nav-dropdown-row">
                 <Link
-                  className="nav-dropdown-link"
+                  className={`nav-dropdown-link${pathname.startsWith(item.href) ? " is-active" : ""}`}
                   href={item.href}
                   onClick={closeMenus}
+                  aria-current={pathname.startsWith(item.href) ? "page" : undefined}
                 >
                   {item.label}
                 </Link>
@@ -93,6 +109,16 @@ export function SiteHeader() {
                     href={option.href}
                     key={option.id}
                     onClick={closeMenus}
+                    className={
+                      pathname === item.href && currentHash === `#package-${option.id}`
+                        ? "is-active"
+                        : undefined
+                    }
+                    aria-current={
+                      pathname === item.href && currentHash === `#package-${option.id}`
+                        ? "location"
+                        : undefined
+                    }
                   >
                     {option.label}
                   </Link>
@@ -101,7 +127,13 @@ export function SiteHeader() {
             </div>
           ))}
           {navigation.map((item) => (
-            <Link key={item.href} href={item.href} onClick={closeMenus}>
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={closeMenus}
+              className={pathname === item.href ? "is-active" : undefined}
+              aria-current={pathname === item.href ? "page" : undefined}
+            >
               {item.label}
             </Link>
           ))}
